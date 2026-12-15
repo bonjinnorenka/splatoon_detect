@@ -2,60 +2,70 @@
   "note": "single-process idle benchmark; batch1 is the closest browser-like death-detection setting",
   "death": {
     "hog_rbf_batch1_us_per_frame": {
-      "median_us": 1194.7530001634732,
-      "p95_us": 1316.996999867115,
+      "median_us": 1201.4240010103094,
+      "p95_us": 1373.9500988776854,
       "repeats": 60
     },
     "hog_rbf_batch256_us_per_frame": {
-      "median_us": 443.21055468721227,
-      "p95_us": 451.8504499985809,
+      "median_us": 446.03952148492,
+      "p95_us": 462.04371367295494,
+      "repeats": 12
+    },
+    "hog_rbf_augmented_batch1_us_per_frame": {
+      "median_us": 1292.6675008202437,
+      "p95_us": 1478.2262006519886,
+      "repeats": 60
+    },
+    "hog_rbf_augmented_batch256_us_per_frame": {
+      "median_us": 562.55448046727,
+      "p95_us": 579.0479490222822,
       "repeats": 12
     },
     "raw_logistic_batch1_us_per_frame": {
-      "median_us": 606.4190001779934,
-      "p95_us": 752.100850240822,
+      "median_us": 601.0600000081467,
+      "p95_us": 882.6012504869054,
       "repeats": 60
     },
     "raw_logistic_batch256_us_per_frame": {
-      "median_us": 163.07146093730296,
-      "p95_us": 166.33525039129182,
+      "median_us": 160.58827929299468,
+      "p95_us": 164.22995410323438,
       "repeats": 12
     },
     "cnn_end_to_end_batch1_us_per_frame_torch4": {
-      "median_us": 1038.4249999333406,
-      "p95_us": 1375.2556502822697,
+      "median_us": 1029.857000503398,
+      "p95_us": 1160.5670991229997,
       "repeats": 60
     },
     "cnn_end_to_end_batch64_us_per_frame_torch4": {
-      "median_us": 304.2902812424586,
-      "p95_us": 374.3692843677594,
+      "median_us": 260.214749985721,
+      "p95_us": 398.33070233186163,
       "repeats": 20
     },
     "cnn_inference_only_batch1_us_per_frame_torch4": {
-      "median_us": 757.3765001325228,
-      "p95_us": 977.3000505447267,
+      "median_us": 776.270499045495,
+      "p95_us": 851.9485990291287,
       "repeats": 60
     },
     "cnn_inference_only_batch64_us_per_frame_torch4": {
-      "median_us": 124.81651562268326,
-      "p95_us": 131.48286953708066,
+      "median_us": 194.5207812497074,
+      "p95_us": 200.45353438007396,
       "repeats": 20
     }
   },
   "weapon": {
     "cnn_inference_batch1_us_per_crop_torch4": {
-      "median_us": 2476.7034997239534,
-      "p95_us": 5924.848499489584,
+      "median_us": 2307.4030004863744,
+      "p95_us": 2510.6902510742657,
       "repeats": 60
     },
     "cnn_inference_batch8_us_per_crop_torch4": {
-      "median_us": 673.9793749943601,
-      "p95_us": 815.5667437733879,
+      "median_us": 795.1497499334437,
+      "p95_us": 827.7308437186548,
       "repeats": 30
     },
     "cnn_inference_batch40_us_per_crop_torch4": {
-      "median_us": 372.10147499990853,
-      "p95_us": 403.2333824932266,
+      "median_us": 410.6366500082004,
+      "p95_us": 613.9058812618714,
       "repeats": 20
     }
   }

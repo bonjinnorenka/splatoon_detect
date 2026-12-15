@@ -8,11 +8,11 @@
 
 ### Death Detect
 
-推奨は **64×64 HOG + RBF-SVM + edge-triggered state machine** です。
+推奨は **stress-augmented 64×64 HOG + RBF-SVM + edge-triggered state machine** です。
 
 - 既存browser実装のraw-pixel logistic regressionは、crop位置・scale変化に非常に弱いことが分かりました。線形補間に修正した場合でも、stress下のframe Recallは `shift3` で約31%、`scale90` で約15%まで低下しました。
-- 時系列holdoutで学習したHOG+RBF-SVMは、test cleanで frame Precision 99.58% / Recall 100%、stress平均F1 99.42%、stress最悪F1 96.49%でした。
-- 既存の固定10秒cooldownは、データ上のdeath event間隔に対して長すぎ、cleanでもevent Recallが43–46%程度まで落ちる可能性があります。edge-triggered state machine（positive開始で1回発火し、連続negativeで再武装）では、test clean/stressで event Precision 100% / Recall 97.3–100%でした。
+- 時系列holdoutで学習したHOG+RBF-SVMに、学習時だけ1件ずつrandom stress variantを加えた拡張版は、test cleanで frame Precision/Recallとも100%、stress平均F1 99.61%、stress最悪F1 97.60%でした。
+- 既存の固定10秒cooldownは、データ上のdeath event間隔に対して長すぎ、cleanでもevent Recallが43–46%程度まで落ちる可能性があります。edge-triggered state machine（positive開始で1回発火し、連続negativeで再武装）では、augmented HOG+RBFのtest clean/stressで event Precision/Recallとも100%でした。
 - CNNはclean精度は高いものの、HOG+RBFよりstressに弱いため現時点では推奨しません。CPU推論速度自体は100ms間隔に対して十分速く、速度ではなく頑健性が選定理由です。
 
 ### 武器認識
@@ -84,7 +84,7 @@ validation/testはそれぞれ1 sessionのみで、評価できる武器種も�
 
 解釈:
 
-- 最近傍補間の不一致だけでもclean性能が落ちます。今回 `death_detection.js` / `death_detection_nodejs.js` をOpenCV `INTER_LINEAR` に近いbilinear resizeへ修正しました。
+- 最近傍補間の不一致だけでもclean性能が落ちます。今回 `death_detection.js` / `death_detection_nodejs.js` をOpenCV `INTER_LINEAR` に近いbilinear resizeへ修正しました。`death_resize_parity_test.py` ではOpenCVとの差が全画素1以下（87.4%は完全一致）でした。
 - ただし補間修正だけでは、cropずれ・scale変化への弱さは解決しません。
 - state machineはfixed cooldownより大幅にevent Recallを改善しますが、raw-pixel model自体がshift/scaleに弱いため、model側の置き換えも必要です。
 
@@ -94,6 +94,7 @@ validation clean+stressで閾値と後処理を選択し、testを最終評価�
 
 | model | test clean P/R/F1 | stress mean F1 | stress worst F1 | clean event P/R | 推論時間目安 |
 |---|---:|---:|---:|---:|---:|
+| HOG + RBF-SVM balanced + augmentation | 100 / 100 / 100% | 99.61% | 97.60% (`shift6`) | 100% / 100% | 約0.56ms/frame batch時 |
 | HOG + RBF-SVM balanced | 99.58 / 100 / 99.79% | 99.42% | 96.49% (`shift6`) | 100% / 100% | 約0.47ms/frame |
 | HOG + linear SVM balanced | 98.74 / 100 / 99.37% | 98.67% | 94.20% | 94.9% / 100% | 約0.16ms/frame |
 | HOG + logistic balanced | 99.16 / 100 / 99.58% | 99.09% | 95.81% | 97.4% / 100% | 約0.17ms/frame |
@@ -105,15 +106,15 @@ validation clean+stressで閾値と後処理を選択し、testを最終評価�
 
 観察:
 
-- HOG+RBFがclean/stress/eventで最良で、speedも実用範囲でした。
+- augmented HOG+RBFがclean/stress/eventで最良で、speedも実用範囲でした。
 - CNN augmentationはstress平均を改善しましたが、`shift6` や `combined` ではHOG+RBFに届きませんでした。推論速度は実用範囲なので、不採用理由は速度ではなくstress頑健性です。
-- augmentation付きHOG logisticは、augmentationなしlogisticやRBFを上回りませんでした。今回のaugmentation戦略は有効ではなかったと記録します。
+- augmentation付きHOG logisticは改善しませんでしたが、同じaugmentationをRBF-SVMへ適用すると明確に改善しました。失敗はaugmentation自体ではなく、linear/logistic modelの表現力に依存していました。
 - all-negativeをclass weightだけで学習する設定はRecallは高いもののPrecisionが大きく悪化しました。balanced samplingが重要です。
 - raw-pixel SGD logistic retrainも試しましたが、12,288次元raw入力では学習・評価が実験上の bottleneck になり、既存不良点を考えて早期に中止しました。
 
 ### 3.3 event counting後処理
 
-HOG+RBFのvalidationで選ばれた閾値は `-0.3093`、frame postprocessはrawでした。Browserのfixed cooldownとedge-triggered state machineを比較した結果です。
+augmented HOG+RBFのvalidationで選ばれた閾値は `0.3281`、frame postprocessはrawでした。Browserのfixed cooldownとedge-triggered state machineを比較した結果です。
 
 | trigger | validation mean event F1 | test mean event F1 | test mean P/R |
 |---|---:|---:|---:|
@@ -123,7 +124,7 @@ HOG+RBFのvalidationで選ばれた閾値は `-0.3093`、frame postprocessはraw
 | 2連続 + cooldown 100（既存相当） | 63.2% | 60.1% | 100% / 43.0% |
 | state machine enter=1 / exit=3 | 98.7% | 99.9% | 100% / 99.7% |
 
-state machineでは、positive区間内で何度も発火せず、negativeが連続した時だけ再武装します。今回のtestでは `shift6` でのみ1 event未検出、clean/scale/combinedではPrecision/Recallとも100%でした。
+state machineでは、positive区間内で何度も発火せず、negativeが連続した時だけ再武装します。augmented HOG+RBFでは、cleanと全stress条件でtest event Precision/Recallとも100%でした。
 
 ただしvalidationでは `exit=2` 以上の差はほぼ出ず、`exit=3` はdebounceと再武装速度の実用上の妥協値です。frame間隔が100msなら300msに相当します。実際のデス通知が残像・フェードでちらつく場合は、exit frameを調整してください。
 
@@ -133,13 +134,13 @@ state machineでは、positive区間内で何度も発火せず、negativeが連
 
 montage:
 
-- validation: `results/death/death_errors_hog_rbf_validation.png`
-- test: `results/death/death_errors_hog_rbf_test.png`
+- validation: `results/death/death_errors_hog_rbf_augmented_validation.png`
+- test: `results/death/death_errors_hog_rbf_augmented_test.png`
 
 傾向:
 
 - 高score false positiveの多くは、通知のフェードイン/フェードアウトらしき半透明状態でした。negativeラベルだが通知が見えるため、厳密な誤検出というよりboundary labelingの曖昧さです。
-- false negativeは主に `shift6` で、cropずれによって通知の左右端や文字が欠けたframeでした。event単位では後続/先行frameで捕捉できるため、frame Recallほどevent Recallは低下しませんでした。
+- augmented modelのtest errorは16件すべてfalse negativeで、主に `shift6` / `combined` のcropずれでした。event単位では後続/先行frameで捕捉できるため、frame Recallほどevent Recallは低下しませんでした。
 - testの代表的FP `output_2_26340`、validationの `output_2_21528` / `output_2_22997` はいずれも通知が画面上に見えます。現行ラベルが「完全表示のみpositive」なのか、単純な誤ラベルなのかを確認する価値があります。
 
 したがって、報告したframe/event Precisionは保守側です。フェード中もpositiveとみなすなら実効Precisionはさらに高い可能性があります。
@@ -157,6 +158,7 @@ testはsession `19ac1c550cd7d3f5849a3836` のみ、checkpoint選択はvalidation
 | variant | validation clean / stress mean | test exact top-1 | test class top-1 | test raw frame / stress worst raw |
 |---|---:|---:|---:|---:|
 | baseline augmentation | 98.86% / 98.78% | 99.67% | 100% | 97.57% / 95.39% |
+| baseline augmentation without flip | 99.43% / 98.94% | 99.34% | 100% | 96.84% / 95.46% |
 | light augmentation | 100% / 99.51% | 99.67% | 100% | 97.37% / 91.97% |
 | strong augmentation | 97.71% / 97.47% | 99.67% | 100% | 96.91% / 95.59% |
 | light / width 0.75 | 99.43% / 98.45% | 99.34% | 99.67% | 96.71% / 90.20% |
@@ -164,6 +166,7 @@ testはsession `19ac1c550cd7d3f5849a3836` のみ、checkpoint選択はvalidation
 - full-widthの3者ともtest exactは同じ1 slot errorでした。
 - lightはvalidationでは最良ですが、test raw frameのstress worstが悪く、未知映像への頑健性ではbaseline augmentationを上回る根拠になりませんでした。
 - strongはvalidation/testとも上積みなしでした。
+- flipを外したbaselineはvalidationでは最良でしたが、test exactは99.34%へ低下し、stress worst rawもほぼ同じでした。validation 1 sessionだけの差を採用根拠にできない典型例です。
 - width 0.75はbatch40中央値で約12%高速化しましたが、exact/class/stressが悪化しました。速度が問題にならない限り採用しません。
 - よって現時点では、既存のmoderate augmentationを維持するのが妥当です。
 
@@ -195,7 +198,7 @@ frame-levelでは次の傾向がありました。
 
 ## 5. 推論速度
 
-idle benchmarkは `results/death/inference_benchmark.json` と `results/weapon/inference_benchmark_w075.json` に保存しています。前処理込みの単発推論中央値は、raw-pixel logistic 0.61ms/frame、HOG+RBF 1.19ms/frame、small CNN 1.04ms/frameでした。batch処理ではHOG+RBF 0.44ms/frame、small CNN end-to-end 0.30ms/frameでした。いずれもbrowserの100ms間隔に対して十分速く、Death Detectのmodel選定で速度は決定要因になりません。HOG+RBFの実装上の弱点は、JavaScriptへ移植する場合の実装量と1.8MBのcompressed model artifactです。
+idle benchmarkは `results/death/inference_benchmark.json` と `results/weapon/inference_benchmark_w075.json` に保存しています。前処理込みの単発推論中央値は、raw-pixel logistic 0.60ms/frame、plain HOG+RBF 1.20ms/frame、augmented HOG+RBF 1.29ms/frame、small CNN 1.03ms/frameでした。batch処理ではaugmented HOG+RBF 0.56ms/frame、small CNN end-to-end 0.26ms/frameでした。いずれもbrowserの100ms間隔に対して十分速く、Death Detectのmodel選定で速度は決定要因になりません。augmented HOG+RBFの実装上の弱点は、JavaScriptへ移植する場合の実装量と2.7MBのcompressed model artifactです。
 
 武器CNNのcontrolled inference benchmarkでは、full-widthがbatch40で中央0.62ms/crop、width 0.75がbatch40で0.54ms/cropでした（`results/weapon/width_speed_comparison.json`、inferenceのみ）。8人×5frameの40cropでも実用範囲ですが、width 0.75は頑健性低下を伴いました。
 
@@ -205,7 +208,7 @@ idle benchmarkは `results/death/inference_benchmark.json` と `results/weapon/i
    - `death_detection.js` / `death_detection_nodejs.js` のresizeをbilinearへ修正する（今回適用済み）
    - fixed cooldownをedge-triggered state machineへ置き換える（今回 `death-counter-camera.html` に適用済み）
 2. **Death Detect modelをHOG+RBFへ置き換える**
-   - artifact: `results/death/hog_rbf_temporal_model.pkl`, `hog_rbf_temporal_scaler.pkl`, `hog_rbf_temporal_params.json`
+   - artifact: `results/death/hog_rbf_augmented_model.pkl`, `hog_rbf_augmented_scaler.pkl`, `hog_rbf_augmented_params.json`
    - browserへ直接載せる場合はHOGとRBF-SVM inferenceのJS実装、またはPython側推論が必要です。実装コストを下げる場合はHOG+logisticが次点ですが、stress worstは約1ポイント悪化します。
 3. **武器認識は既存CNN + moderate augmentation + quality-weighted mean 5frame集約を維持する**
    - 今回のlight/strong/attention/width縮小/集約変更は採用根拠不足です。
@@ -234,8 +237,15 @@ python3 -m venv ../venv_splatoon
 # production baseline / deployment後処理 / state machine / error montage
 ../venv_splatoon/bin/python experiments/death/death_production_baseline.py
 ../venv_splatoon/bin/python experiments/death/death_deploy_postprocess.py
+../venv_splatoon/bin/python experiments/death/death_hog_augmented_rbf.py
 ../venv_splatoon/bin/python experiments/death/death_state_machine_eval.py
 ../venv_splatoon/bin/python experiments/death/death_error_analysis_scores.py
+../venv_splatoon/bin/python experiments/death/death_error_analysis_scores.py \
+  --scores experiments/results/death/death_hog_augmented_rbf_scores.npz \
+  --params experiments/results/death/hog_rbf_augmented_params.json \
+  --output experiments/results/death/death_error_analysis_hog_augmented.json \
+  --name hog_rbf_augmented
+../venv_splatoon/bin/python experiments/death/death_resize_parity_test.py
 
 # 武器認識: 既存cross-match baselineの再現
 ../venv_splatoon/bin/python weapon_cnn/train.py weapon_cnn/data/dataset_20261216 \
@@ -254,6 +264,15 @@ python3 -m venv ../venv_splatoon
   weapon_cnn/data/dataset_20261216 \
   --checkpoint weapon_cnn/data/session_base25_20261216/best.pt \
   --output weapon_cnn/data/eval_session_base25_20261216
+
+# flipなしbaseline（validationでは良いがtestでは不採用）
+../venv_splatoon/bin/python experiments/weapon/weapon_session_experiment.py train \
+  weapon_cnn/data/dataset_20261216 --output weapon_cnn/data/session_base_noflip25_20261216 \
+  --augment baseline_noflip --epochs 25
+../venv_splatoon/bin/python experiments/weapon/weapon_session_experiment.py evaluate \
+  weapon_cnn/data/dataset_20261216 \
+  --checkpoint weapon_cnn/data/session_base_noflip25_20261216/best.pt \
+  --output weapon_cnn/data/eval_session_base_noflip25_20261216
 
 # 速度重視width 0.75 variant（今回は不採用）
 ../venv_splatoon/bin/python experiments/weapon/weapon_session_experiment.py train \

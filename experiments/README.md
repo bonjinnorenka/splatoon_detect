@@ -27,6 +27,8 @@
 - `death/death_deploy_postprocess.py`: HOG+RBF deployment artifactとpostprocess比較
 - `death/death_state_machine_eval.py`: edge-triggered state machine比較
 - `death/death_production_baseline.py`: 既存production modelの補間・stress・後処理診断
+- `death/death_resize_parity_test.py`: browser bilinear resizeとOpenCVの数値比較
+- `death/death_hog_augmented_rbf.py`: augmentation付きbalanced HOG+RBFの追加検証
 
 ## 武器認識
 

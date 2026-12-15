@@ -46,6 +46,16 @@ def main():
     result["death"]["hog_rbf_batch1_us_per_frame"] = time_calls(lambda: hog_predict(one), 60)
     r = time_calls(lambda: hog_predict(batch), 12)
     result["death"]["hog_rbf_batch256_us_per_frame"] = {k: v/256 if k.endswith("_us") else v for k, v in r.items()}
+    aug_model_path = OUT/"hog_rbf_augmented_model.pkl"
+    if aug_model_path.exists():
+        aug_clf = joblib.load(aug_model_path)
+        aug_scaler = joblib.load(OUT/"hog_rbf_augmented_scaler.pkl")
+        def aug_hog_predict(x):
+            return aug_clf.decision_function(aug_scaler.transform(hog_features(x)))
+        aug_hog_predict(batch[:8])
+        result["death"]["hog_rbf_augmented_batch1_us_per_frame"] = time_calls(lambda: aug_hog_predict(one), 60)
+        r = time_calls(lambda: aug_hog_predict(batch), 12)
+        result["death"]["hog_rbf_augmented_batch256_us_per_frame"] = {k: v/256 if k.endswith("_us") else v for k, v in r.items()}
     raw_model = joblib.load(Path("death_detect/death_detection_model.pkl"))
     raw_scaler = joblib.load(Path("death_detect/death_detection_scaler.pkl"))
     def raw_features(x):

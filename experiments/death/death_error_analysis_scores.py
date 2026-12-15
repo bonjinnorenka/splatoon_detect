@@ -46,16 +46,22 @@ def main():
     parser.add_argument("--deploy", type=Path, default=OUT/"death_deploy_postprocess.json")
     parser.add_argument("--scores", type=Path, default=OUT/"death_hog_rbf_scores.npz")
     parser.add_argument("--output", type=Path, default=OUT/"death_error_analysis.json")
+    parser.add_argument("--params", type=Path, help="optional params JSON with threshold/postprocess instead of deploy JSON")
+    parser.add_argument("--name", default="hog_rbf", help="output montage filename prefix")
     args = parser.parse_args()
-    deploy = json.loads(args.deploy.read_text())
-    selection = deploy["selection"]
+    if args.params:
+        selection = json.loads(args.params.read_text())
+    else:
+        deploy = json.loads(args.deploy.read_text())
+        selection = deploy["selection"]
     z = np.load(args.scores)
     rows = load_rows(); labels_all = np.asarray([r["label"] for r in rows])
     frames_all = np.asarray([r["frame"] for r in rows])
     images = np.load(CACHE/"images_uint8.npy")
     masks = temporal_masks(frames_all, labels_all)
     result = {"selection": {"postprocess": selection["postprocess"], "threshold": selection["threshold"]}, "splits": {}}
-    kinds = ["clean"]+[k for k in deploy["test"] if k != "clean"]
+    kinds = ["clean"]+sorted(key[len("test_"):] for key in z.files
+                             if key.startswith("test_") and key not in {"test_frames", "test_labels", "test_clean"})
     for split in ["validation", "test"]:
         labels = z[f"{split}_labels"]; frames = z[f"{split}_frames"]
         split_indices = np.where(masks[split])[0]
@@ -77,7 +83,7 @@ def main():
         # high-score FPs and low-score FNs are the most actionable examples
         all_errors.sort(key=lambda e: (e["error_type"] != "false_positive",
                                        -e["score"] if e["error_type"] == "false_positive" else e["score"]))
-        image_path = args.output.parent/f"death_errors_hog_rbf_{split}.png"
+        image_path = args.output.parent/f"death_errors_{args.name}_{split}.png"
         result["splits"][split] = {"errors": len(all_errors), "false_positive": fp, "false_negative": fn,
                                    "examples": all_errors[:80], "montage": montage(all_errors, images, image_path)}
     write_json(args.output, result)

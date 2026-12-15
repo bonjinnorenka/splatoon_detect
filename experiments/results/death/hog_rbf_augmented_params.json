@@ -1,0 +1,10 @@
+{
+  "threshold": 0.3281315934686217,
+  "postprocess": "raw",
+  "training": "balanced positive/negative sample plus one random stress variant per selected sample",
+  "event_trigger": {
+    "type": "edge_triggered_state_machine",
+    "enter_consecutive": 1,
+    "exit_consecutive": 3
+  }
+}
