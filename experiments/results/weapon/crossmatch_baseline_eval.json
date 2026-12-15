@@ -1,0 +1,4001 @@
+{
+  "created_at": "2026-12-15T18:06:09+00:00",
+  "dataset": "/home/ubuntu/repos/splatoon_detect/weapon_cnn/data/dataset_20261216",
+  "dataset_sha256": "3ff0c8779fe2846a645a60ccfe116c375cb1ea2d4537ab0ca294cbc4544af6be",
+  "checkpoint": "/home/ubuntu/repos/splatoon_detect/weapon_cnn/data/run_baseline_20261216/best.pt",
+  "checkpoint_sha256": "be8005ad29f4a81afdb84614b0badd5c80cb89ae730110e1e6ee076b6de51040",
+  "protocol_sha256": "38b6fbb3c2f1d8d8bc90a9519df9d2bb7587353a02606d788730bea725c0717f",
+  "checkpoint_epoch": 32,
+  "candidate_universe": [
+    "52 Gal",
+    "52 Gal Deco",
+    "96 Gal",
+    "96 Gal Deco",
+    "Aerospray MG",
+    "Aerospray RG",
+    "Annaki Splattershot Nova",
+    "Ballpoint Splatling",
+    "Ballpoint Splatling Nouveau",
+    "Bamboozler 14 Mk I",
+    "Bamboozler 14 Mk II",
+    "Big Swig Roller",
+    "Big Swig Roller Express",
+    "Blaster",
+    "Bloblobber",
+    "Bloblobber Deco",
+    "Bulbz Tri-Stringer",
+    "Carbon Roller",
+    "Carbon Roller ANG-L",
+    "Carbon Roller Deco",
+    "Charcoal Decavitator",
+    "Clash Blaster",
+    "Clash Blaster Neo (2)",
+    "Classic Squiffer",
+    "Clawz 96 Gal",
+    "Colorz Aerospray",
+    "Cometz Octobrush",
+    "Custom Blaster",
+    "Custom Douser Dualies FF",
+    "Custom Dualie Squelchers",
+    "Custom E-liter 4K",
+    "Custom E-liter 4K Scope",
+    "Custom Explosher",
+    "Custom Goo Tuber",
+    "Custom Hydra Splatling",
+    "Custom Jet Squelcher",
+    "Custom Range Blaster",
+    "Custom Splattershot Jr",
+    "Custom Wellstring V",
+    "Dapple Dualies",
+    "Dapple Dualies Nouveau",
+    "Dark Tetra Dualies",
+    "Douser Dualies FF",
+    "Dread Wringer",
+    "Dread Wringer D",
+    "Dualie Squelchers",
+    "Dynamo Roller",
+    "E-liter 4K",
+    "E-liter 4K Scope",
+    "Enperry Splat Dualies",
+    "Explosher",
+    "Flingza Roller",
+    "Foil Flingza Roller",
+    "Foil Squeezer",
+    "Forge Splattershot Pro",
+    "Glamorz Splattershot",
+    "Gleamz Blaster",
+    "Glitterz L-3 Nozzlenose",
+    "Glooga Dualies",
+    "Glooga Dualies Deco",
+    "Gold Dynamo Roller",
+    "Goo Tuber",
+    "H-3 Nozzlenose",
+    "H-3 Nozzlenose D",
+    "H3リールガンSNAK",
+    "Heavy Edit Splatling",
+    "Heavy Edit Splatling Nouveau",
+    "Heavy Splatling",
+    "Heavy Splatling Deco",
+    "Hero Shot Replica",
+    "Hoofz Dualie Squelchers",
+    "Hornz Dread Wringer",
+    "Hydra Splatling",
+    "Inkbrush",
+    "Inkbrush Nouveau",
+    "Inkline Tri-Stringer",
+    "Jet Squelcher",
+    "Jet Squelcher COB-R",
+    "Krak-On Splat Roller",
+    "L-3 Nozzlenose",
+    "L-3 Nozzlenose D",
+    "Light Tetra Dualies",
+    "Luna Blaster",
+    "Luna Blaster Neo",
+    "Mini Splatling",
+    "Mint Decavitator",
+    "N-ZAP 85",
+    "N-ZAP 89",
+    "Nautilus 47",
+    "Nautilus 79",
+    "Neo Splash-o-matic",
+    "Neo Sploosh-o-matic",
+    "New Squiffer",
+    "Octo Shot Replica",
+    "Octobrush",
+    "Octobrush Nouveau",
+    "Order Blaster Replica",
+    "Order Charger Replica",
+    "Order Dualie Replicas",
+    "Order Roller Replica",
+    "Order Shot Replica",
+    "Order Slosher Replica",
+    "Order Splatana Replica",
+    "Order Splatling Replica",
+    "Order Stringer Replica",
+    "Orderbrush Replica",
+    "PETシューター レプリカ",
+    "Painbrush",
+    "Painbrush BRN-Z",
+    "Painbrush Nouveau",
+    "Patternz Undercover Brella",
+    "Planetz Big Swig Roller",
+    "REEF-LUX 450",
+    "REEF-LUX 450 Deco",
+    "REEF-LUX 450 MIL-K",
+    "Range Blaster",
+    "Rapid Blaster",
+    "Rapid Blaster Deco",
+    "Rapid Blaster Pro",
+    "Rapid Blaster Pro Deco",
+    "Rapid Blaster Pro WNT-R",
+    "Recycled Brella 24 Mk I",
+    "Recycled Brella 24 Mk II",
+    "S-BLAST 91",
+    "S-BLAST 92",
+    "Slosher",
+    "Slosher Deco",
+    "Sloshing Machine",
+    "Sloshing Machine Neo",
+    "Snipewriter 5B",
+    "Snipewriter 5H",
+    "Sorella Brella",
+    "Splash-o-matic",
+    "Splash-o-matic GCK-O",
+    "Splat Brella",
+    "Splat Dualies",
+    "Splat Roller",
+    "Splatana Stamper",
+    "Splatana Stamper Nouveau",
+    "Splatana Wiper",
+    "Splatana Wiper Deco",
+    "Splatana Wiper RUS-T",
+    "Splatterscope",
+    "Splattershot",
+    "Splattershot Jr.",
+    "Splattershot Nova",
+    "Splattershot Pro",
+    "Splattershot Pro FRZ-N",
+    "Sploosh-o-matic",
+    "Squeezer",
+    "Stickerz Splatana Stamper",
+    "Tenta Brella",
+    "Tenta Brella CRE-M",
+    "Tenta Sorella Brella",
+    "Tentatek Splattershot",
+    "Torrentz Hydra Splatling",
+    "Tri-Slosher",
+    "Tri-Slosher Nouveau",
+    "Tri-Stringer",
+    "Twinklez Splat Dualies",
+    "Undercover Brella",
+    "Undercover Sorella Brella",
+    "Wellstring V",
+    "ZF Splat Charger",
+    "ZF Splatterscope",
+    "Zink Mini Splatling",
+    "_Splat Charger",
+    "スパッタリーOWL",
+    "スプラスコープFRST",
+    "スプラスピナーPYTN",
+    "スプラチャージャーFRST",
+    "ダイナモローラー冥",
+    "ヒッセンASH"
+  ],
+  "methods": {
+    "cnn_raw_frame": {
+      "metrics": {
+        "exact_top1": {
+          "correct": 1966,
+          "support": 2080,
+          "accuracy": 0.9451923076923077
+        },
+        "exact_top3": {
+          "correct": 2010,
+          "support": 2080,
+          "accuracy": 0.9663461538461539
+        },
+        "exact_top5": {
+          "correct": 2011,
+          "support": 2080,
+          "accuracy": 0.9668269230769231
+        },
+        "class_top1": {
+          "correct": 2009,
+          "support": 2080,
+          "accuracy": 0.9658653846153846
+        },
+        "support": 2080,
+        "matches": 52,
+        "match_slots": 416
+      },
+      "by_state": {
+        "alive": {
+          "exact_top1": {
+            "correct": 1583,
+            "support": 1630,
+            "accuracy": 0.9711656441717792
+          },
+          "exact_top3": {
+            "correct": 1615,
+            "support": 1630,
+            "accuracy": 0.99079754601227
+          },
+          "exact_top5": {
+            "correct": 1615,
+            "support": 1630,
+            "accuracy": 0.99079754601227
+          },
+          "class_top1": {
+            "correct": 1612,
+            "support": 1630,
+            "accuracy": 0.9889570552147239
+          },
+          "support": 1630,
+          "matches": 52,
+          "match_slots": 406
+        },
+        "down": {
+          "exact_top1": {
+            "correct": 199,
+            "support": 199,
+            "accuracy": 1.0
+          },
+          "exact_top3": {
+            "correct": 199,
+            "support": 199,
+            "accuracy": 1.0
+          },
+          "exact_top5": {
+            "correct": 199,
+            "support": 199,
+            "accuracy": 1.0
+          },
+          "class_top1": {
+            "correct": 199,
+            "support": 199,
+            "accuracy": 1.0
+          },
+          "support": 199,
+          "matches": 41,
+          "match_slots": 120
+        },
+        "unknown": {
+          "exact_top1": {
+            "correct": 184,
+            "support": 251,
+            "accuracy": 0.7330677290836654
+          },
+          "exact_top3": {
+            "correct": 196,
+            "support": 251,
+            "accuracy": 0.7808764940239044
+          },
+          "exact_top5": {
+            "correct": 197,
+            "support": 251,
+            "accuracy": 0.7848605577689243
+          },
+          "class_top1": {
+            "correct": 198,
+            "support": 251,
+            "accuracy": 0.7888446215139442
+          },
+          "support": 251,
+          "matches": 46,
+          "match_slots": 215
+        }
+      },
+      "by_scope": {
+        "cross_match": {
+          "exact_top1": {
+            "correct": 1966,
+            "support": 2080,
+            "accuracy": 0.9451923076923077
+          },
+          "exact_top3": {
+            "correct": 2010,
+            "support": 2080,
+            "accuracy": 0.9663461538461539
+          },
+          "exact_top5": {
+            "correct": 2011,
+            "support": 2080,
+            "accuracy": 0.9668269230769231
+          },
+          "class_top1": {
+            "correct": 2009,
+            "support": 2080,
+            "accuracy": 0.9658653846153846
+          },
+          "support": 2080,
+          "matches": 52,
+          "match_slots": 416
+        },
+        "within_match_other_timestamp": {
+          "exact_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top3": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top5": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "class_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "support": 0,
+          "matches": 0,
+          "match_slots": 0
+        },
+        "official_only": {
+          "exact_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top3": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top5": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "class_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "support": 0,
+          "matches": 0,
+          "match_slots": 0
+        }
+      },
+      "by_state_and_scope": {
+        "alive": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 1583,
+              "support": 1630,
+              "accuracy": 0.9711656441717792
+            },
+            "exact_top3": {
+              "correct": 1615,
+              "support": 1630,
+              "accuracy": 0.99079754601227
+            },
+            "exact_top5": {
+              "correct": 1615,
+              "support": 1630,
+              "accuracy": 0.99079754601227
+            },
+            "class_top1": {
+              "correct": 1612,
+              "support": 1630,
+              "accuracy": 0.9889570552147239
+            },
+            "support": 1630,
+            "matches": 52,
+            "match_slots": 406
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        },
+        "down": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 199,
+              "support": 199,
+              "accuracy": 1.0
+            },
+            "exact_top3": {
+              "correct": 199,
+              "support": 199,
+              "accuracy": 1.0
+            },
+            "exact_top5": {
+              "correct": 199,
+              "support": 199,
+              "accuracy": 1.0
+            },
+            "class_top1": {
+              "correct": 199,
+              "support": 199,
+              "accuracy": 1.0
+            },
+            "support": 199,
+            "matches": 41,
+            "match_slots": 120
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        },
+        "unknown": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 184,
+              "support": 251,
+              "accuracy": 0.7330677290836654
+            },
+            "exact_top3": {
+              "correct": 196,
+              "support": 251,
+              "accuracy": 0.7808764940239044
+            },
+            "exact_top5": {
+              "correct": 197,
+              "support": 251,
+              "accuracy": 0.7848605577689243
+            },
+            "class_top1": {
+              "correct": 198,
+              "support": 251,
+              "accuracy": 0.7888446215139442
+            },
+            "support": 251,
+            "matches": 46,
+            "match_slots": 215
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        }
+      }
+    },
+    "cnn_raw_frame_mean_1frame": {
+      "metrics": {
+        "exact_top1": {
+          "correct": 408,
+          "support": 416,
+          "accuracy": 0.9807692307692307
+        },
+        "exact_top3": {
+          "correct": 415,
+          "support": 416,
+          "accuracy": 0.9975961538461539
+        },
+        "exact_top5": {
+          "correct": 415,
+          "support": 416,
+          "accuracy": 0.9975961538461539
+        },
+        "class_top1": {
+          "correct": 414,
+          "support": 416,
+          "accuracy": 0.9951923076923077
+        },
+        "support": 416,
+        "matches": 52,
+        "match_slots": 416
+      },
+      "by_state": {
+        "alive": {
+          "exact_top1": {
+            "correct": 347,
+            "support": 355,
+            "accuracy": 0.9774647887323944
+          },
+          "exact_top3": {
+            "correct": 354,
+            "support": 355,
+            "accuracy": 0.9971830985915493
+          },
+          "exact_top5": {
+            "correct": 354,
+            "support": 355,
+            "accuracy": 0.9971830985915493
+          },
+          "class_top1": {
+            "correct": 353,
+            "support": 355,
+            "accuracy": 0.9943661971830986
+          },
+          "support": 355,
+          "matches": 52,
+          "match_slots": 355
+        },
+        "down": {
+          "exact_top1": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "exact_top3": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "exact_top5": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "class_top1": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "support": 43,
+          "matches": 25,
+          "match_slots": 43
+        },
+        "unknown": {
+          "exact_top1": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "exact_top3": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "exact_top5": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "class_top1": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "support": 18,
+          "matches": 12,
+          "match_slots": 18
+        }
+      },
+      "by_scope": {
+        "cross_match": {
+          "exact_top1": {
+            "correct": 408,
+            "support": 416,
+            "accuracy": 0.9807692307692307
+          },
+          "exact_top3": {
+            "correct": 415,
+            "support": 416,
+            "accuracy": 0.9975961538461539
+          },
+          "exact_top5": {
+            "correct": 415,
+            "support": 416,
+            "accuracy": 0.9975961538461539
+          },
+          "class_top1": {
+            "correct": 414,
+            "support": 416,
+            "accuracy": 0.9951923076923077
+          },
+          "support": 416,
+          "matches": 52,
+          "match_slots": 416
+        },
+        "within_match_other_timestamp": {
+          "exact_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top3": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top5": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "class_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "support": 0,
+          "matches": 0,
+          "match_slots": 0
+        },
+        "official_only": {
+          "exact_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top3": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top5": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "class_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "support": 0,
+          "matches": 0,
+          "match_slots": 0
+        }
+      },
+      "by_state_and_scope": {
+        "alive": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 347,
+              "support": 355,
+              "accuracy": 0.9774647887323944
+            },
+            "exact_top3": {
+              "correct": 354,
+              "support": 355,
+              "accuracy": 0.9971830985915493
+            },
+            "exact_top5": {
+              "correct": 354,
+              "support": 355,
+              "accuracy": 0.9971830985915493
+            },
+            "class_top1": {
+              "correct": 353,
+              "support": 355,
+              "accuracy": 0.9943661971830986
+            },
+            "support": 355,
+            "matches": 52,
+            "match_slots": 355
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        },
+        "down": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "exact_top3": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "exact_top5": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "class_top1": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "support": 43,
+            "matches": 25,
+            "match_slots": 43
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        },
+        "unknown": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "exact_top3": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "exact_top5": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "class_top1": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "support": 18,
+            "matches": 12,
+            "match_slots": 18
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        }
+      }
+    },
+    "cnn_raw_frame_mean_3frame": {
+      "metrics": {
+        "exact_top1": {
+          "correct": 408,
+          "support": 416,
+          "accuracy": 0.9807692307692307
+        },
+        "exact_top3": {
+          "correct": 414,
+          "support": 416,
+          "accuracy": 0.9951923076923077
+        },
+        "exact_top5": {
+          "correct": 415,
+          "support": 416,
+          "accuracy": 0.9975961538461539
+        },
+        "class_top1": {
+          "correct": 414,
+          "support": 416,
+          "accuracy": 0.9951923076923077
+        },
+        "support": 416,
+        "matches": 52,
+        "match_slots": 416
+      },
+      "by_state": {
+        "alive": {
+          "exact_top1": {
+            "correct": 347,
+            "support": 355,
+            "accuracy": 0.9774647887323944
+          },
+          "exact_top3": {
+            "correct": 353,
+            "support": 355,
+            "accuracy": 0.9943661971830986
+          },
+          "exact_top5": {
+            "correct": 354,
+            "support": 355,
+            "accuracy": 0.9971830985915493
+          },
+          "class_top1": {
+            "correct": 353,
+            "support": 355,
+            "accuracy": 0.9943661971830986
+          },
+          "support": 355,
+          "matches": 52,
+          "match_slots": 355
+        },
+        "down": {
+          "exact_top1": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "exact_top3": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "exact_top5": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "class_top1": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "support": 43,
+          "matches": 25,
+          "match_slots": 43
+        },
+        "unknown": {
+          "exact_top1": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "exact_top3": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "exact_top5": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "class_top1": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "support": 18,
+          "matches": 12,
+          "match_slots": 18
+        }
+      },
+      "by_scope": {
+        "cross_match": {
+          "exact_top1": {
+            "correct": 408,
+            "support": 416,
+            "accuracy": 0.9807692307692307
+          },
+          "exact_top3": {
+            "correct": 414,
+            "support": 416,
+            "accuracy": 0.9951923076923077
+          },
+          "exact_top5": {
+            "correct": 415,
+            "support": 416,
+            "accuracy": 0.9975961538461539
+          },
+          "class_top1": {
+            "correct": 414,
+            "support": 416,
+            "accuracy": 0.9951923076923077
+          },
+          "support": 416,
+          "matches": 52,
+          "match_slots": 416
+        },
+        "within_match_other_timestamp": {
+          "exact_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top3": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top5": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "class_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "support": 0,
+          "matches": 0,
+          "match_slots": 0
+        },
+        "official_only": {
+          "exact_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top3": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top5": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "class_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "support": 0,
+          "matches": 0,
+          "match_slots": 0
+        }
+      },
+      "by_state_and_scope": {
+        "alive": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 347,
+              "support": 355,
+              "accuracy": 0.9774647887323944
+            },
+            "exact_top3": {
+              "correct": 353,
+              "support": 355,
+              "accuracy": 0.9943661971830986
+            },
+            "exact_top5": {
+              "correct": 354,
+              "support": 355,
+              "accuracy": 0.9971830985915493
+            },
+            "class_top1": {
+              "correct": 353,
+              "support": 355,
+              "accuracy": 0.9943661971830986
+            },
+            "support": 355,
+            "matches": 52,
+            "match_slots": 355
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        },
+        "down": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "exact_top3": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "exact_top5": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "class_top1": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "support": 43,
+            "matches": 25,
+            "match_slots": 43
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        },
+        "unknown": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "exact_top3": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "exact_top5": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "class_top1": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "support": 18,
+            "matches": 12,
+            "match_slots": 18
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        }
+      }
+    },
+    "cnn_raw_frame_mean_5frame": {
+      "metrics": {
+        "exact_top1": {
+          "correct": 408,
+          "support": 416,
+          "accuracy": 0.9807692307692307
+        },
+        "exact_top3": {
+          "correct": 414,
+          "support": 416,
+          "accuracy": 0.9951923076923077
+        },
+        "exact_top5": {
+          "correct": 415,
+          "support": 416,
+          "accuracy": 0.9975961538461539
+        },
+        "class_top1": {
+          "correct": 414,
+          "support": 416,
+          "accuracy": 0.9951923076923077
+        },
+        "support": 416,
+        "matches": 52,
+        "match_slots": 416
+      },
+      "by_state": {
+        "alive": {
+          "exact_top1": {
+            "correct": 347,
+            "support": 355,
+            "accuracy": 0.9774647887323944
+          },
+          "exact_top3": {
+            "correct": 353,
+            "support": 355,
+            "accuracy": 0.9943661971830986
+          },
+          "exact_top5": {
+            "correct": 354,
+            "support": 355,
+            "accuracy": 0.9971830985915493
+          },
+          "class_top1": {
+            "correct": 353,
+            "support": 355,
+            "accuracy": 0.9943661971830986
+          },
+          "support": 355,
+          "matches": 52,
+          "match_slots": 355
+        },
+        "down": {
+          "exact_top1": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "exact_top3": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "exact_top5": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "class_top1": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "support": 43,
+          "matches": 25,
+          "match_slots": 43
+        },
+        "unknown": {
+          "exact_top1": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "exact_top3": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "exact_top5": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "class_top1": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "support": 18,
+          "matches": 12,
+          "match_slots": 18
+        }
+      },
+      "by_scope": {
+        "cross_match": {
+          "exact_top1": {
+            "correct": 408,
+            "support": 416,
+            "accuracy": 0.9807692307692307
+          },
+          "exact_top3": {
+            "correct": 414,
+            "support": 416,
+            "accuracy": 0.9951923076923077
+          },
+          "exact_top5": {
+            "correct": 415,
+            "support": 416,
+            "accuracy": 0.9975961538461539
+          },
+          "class_top1": {
+            "correct": 414,
+            "support": 416,
+            "accuracy": 0.9951923076923077
+          },
+          "support": 416,
+          "matches": 52,
+          "match_slots": 416
+        },
+        "within_match_other_timestamp": {
+          "exact_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top3": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top5": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "class_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "support": 0,
+          "matches": 0,
+          "match_slots": 0
+        },
+        "official_only": {
+          "exact_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top3": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top5": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "class_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "support": 0,
+          "matches": 0,
+          "match_slots": 0
+        }
+      },
+      "by_state_and_scope": {
+        "alive": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 347,
+              "support": 355,
+              "accuracy": 0.9774647887323944
+            },
+            "exact_top3": {
+              "correct": 353,
+              "support": 355,
+              "accuracy": 0.9943661971830986
+            },
+            "exact_top5": {
+              "correct": 354,
+              "support": 355,
+              "accuracy": 0.9971830985915493
+            },
+            "class_top1": {
+              "correct": 353,
+              "support": 355,
+              "accuracy": 0.9943661971830986
+            },
+            "support": 355,
+            "matches": 52,
+            "match_slots": 355
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        },
+        "down": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "exact_top3": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "exact_top5": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "class_top1": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "support": 43,
+            "matches": 25,
+            "match_slots": 43
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        },
+        "unknown": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "exact_top3": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "exact_top5": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "class_top1": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "support": 18,
+            "matches": 12,
+            "match_slots": 18
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        }
+      }
+    },
+    "cnn_raw_frame_quality_1frame": {
+      "metrics": {
+        "exact_top1": {
+          "correct": 408,
+          "support": 416,
+          "accuracy": 0.9807692307692307
+        },
+        "exact_top3": {
+          "correct": 415,
+          "support": 416,
+          "accuracy": 0.9975961538461539
+        },
+        "exact_top5": {
+          "correct": 415,
+          "support": 416,
+          "accuracy": 0.9975961538461539
+        },
+        "class_top1": {
+          "correct": 414,
+          "support": 416,
+          "accuracy": 0.9951923076923077
+        },
+        "support": 416,
+        "matches": 52,
+        "match_slots": 416
+      },
+      "by_state": {
+        "alive": {
+          "exact_top1": {
+            "correct": 347,
+            "support": 355,
+            "accuracy": 0.9774647887323944
+          },
+          "exact_top3": {
+            "correct": 354,
+            "support": 355,
+            "accuracy": 0.9971830985915493
+          },
+          "exact_top5": {
+            "correct": 354,
+            "support": 355,
+            "accuracy": 0.9971830985915493
+          },
+          "class_top1": {
+            "correct": 353,
+            "support": 355,
+            "accuracy": 0.9943661971830986
+          },
+          "support": 355,
+          "matches": 52,
+          "match_slots": 355
+        },
+        "down": {
+          "exact_top1": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "exact_top3": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "exact_top5": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "class_top1": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "support": 43,
+          "matches": 25,
+          "match_slots": 43
+        },
+        "unknown": {
+          "exact_top1": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "exact_top3": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "exact_top5": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "class_top1": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "support": 18,
+          "matches": 12,
+          "match_slots": 18
+        }
+      },
+      "by_scope": {
+        "cross_match": {
+          "exact_top1": {
+            "correct": 408,
+            "support": 416,
+            "accuracy": 0.9807692307692307
+          },
+          "exact_top3": {
+            "correct": 415,
+            "support": 416,
+            "accuracy": 0.9975961538461539
+          },
+          "exact_top5": {
+            "correct": 415,
+            "support": 416,
+            "accuracy": 0.9975961538461539
+          },
+          "class_top1": {
+            "correct": 414,
+            "support": 416,
+            "accuracy": 0.9951923076923077
+          },
+          "support": 416,
+          "matches": 52,
+          "match_slots": 416
+        },
+        "within_match_other_timestamp": {
+          "exact_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top3": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top5": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "class_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "support": 0,
+          "matches": 0,
+          "match_slots": 0
+        },
+        "official_only": {
+          "exact_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top3": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top5": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "class_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "support": 0,
+          "matches": 0,
+          "match_slots": 0
+        }
+      },
+      "by_state_and_scope": {
+        "alive": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 347,
+              "support": 355,
+              "accuracy": 0.9774647887323944
+            },
+            "exact_top3": {
+              "correct": 354,
+              "support": 355,
+              "accuracy": 0.9971830985915493
+            },
+            "exact_top5": {
+              "correct": 354,
+              "support": 355,
+              "accuracy": 0.9971830985915493
+            },
+            "class_top1": {
+              "correct": 353,
+              "support": 355,
+              "accuracy": 0.9943661971830986
+            },
+            "support": 355,
+            "matches": 52,
+            "match_slots": 355
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        },
+        "down": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "exact_top3": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "exact_top5": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "class_top1": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "support": 43,
+            "matches": 25,
+            "match_slots": 43
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        },
+        "unknown": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "exact_top3": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "exact_top5": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "class_top1": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "support": 18,
+            "matches": 12,
+            "match_slots": 18
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        }
+      }
+    },
+    "cnn_raw_frame_quality_3frame": {
+      "metrics": {
+        "exact_top1": {
+          "correct": 408,
+          "support": 416,
+          "accuracy": 0.9807692307692307
+        },
+        "exact_top3": {
+          "correct": 415,
+          "support": 416,
+          "accuracy": 0.9975961538461539
+        },
+        "exact_top5": {
+          "correct": 415,
+          "support": 416,
+          "accuracy": 0.9975961538461539
+        },
+        "class_top1": {
+          "correct": 414,
+          "support": 416,
+          "accuracy": 0.9951923076923077
+        },
+        "support": 416,
+        "matches": 52,
+        "match_slots": 416
+      },
+      "by_state": {
+        "alive": {
+          "exact_top1": {
+            "correct": 347,
+            "support": 355,
+            "accuracy": 0.9774647887323944
+          },
+          "exact_top3": {
+            "correct": 354,
+            "support": 355,
+            "accuracy": 0.9971830985915493
+          },
+          "exact_top5": {
+            "correct": 354,
+            "support": 355,
+            "accuracy": 0.9971830985915493
+          },
+          "class_top1": {
+            "correct": 353,
+            "support": 355,
+            "accuracy": 0.9943661971830986
+          },
+          "support": 355,
+          "matches": 52,
+          "match_slots": 355
+        },
+        "down": {
+          "exact_top1": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "exact_top3": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "exact_top5": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "class_top1": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "support": 43,
+          "matches": 25,
+          "match_slots": 43
+        },
+        "unknown": {
+          "exact_top1": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "exact_top3": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "exact_top5": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "class_top1": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "support": 18,
+          "matches": 12,
+          "match_slots": 18
+        }
+      },
+      "by_scope": {
+        "cross_match": {
+          "exact_top1": {
+            "correct": 408,
+            "support": 416,
+            "accuracy": 0.9807692307692307
+          },
+          "exact_top3": {
+            "correct": 415,
+            "support": 416,
+            "accuracy": 0.9975961538461539
+          },
+          "exact_top5": {
+            "correct": 415,
+            "support": 416,
+            "accuracy": 0.9975961538461539
+          },
+          "class_top1": {
+            "correct": 414,
+            "support": 416,
+            "accuracy": 0.9951923076923077
+          },
+          "support": 416,
+          "matches": 52,
+          "match_slots": 416
+        },
+        "within_match_other_timestamp": {
+          "exact_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top3": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top5": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "class_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "support": 0,
+          "matches": 0,
+          "match_slots": 0
+        },
+        "official_only": {
+          "exact_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top3": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top5": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "class_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "support": 0,
+          "matches": 0,
+          "match_slots": 0
+        }
+      },
+      "by_state_and_scope": {
+        "alive": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 347,
+              "support": 355,
+              "accuracy": 0.9774647887323944
+            },
+            "exact_top3": {
+              "correct": 354,
+              "support": 355,
+              "accuracy": 0.9971830985915493
+            },
+            "exact_top5": {
+              "correct": 354,
+              "support": 355,
+              "accuracy": 0.9971830985915493
+            },
+            "class_top1": {
+              "correct": 353,
+              "support": 355,
+              "accuracy": 0.9943661971830986
+            },
+            "support": 355,
+            "matches": 52,
+            "match_slots": 355
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        },
+        "down": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "exact_top3": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "exact_top5": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "class_top1": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "support": 43,
+            "matches": 25,
+            "match_slots": 43
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        },
+        "unknown": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "exact_top3": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "exact_top5": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "class_top1": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "support": 18,
+            "matches": 12,
+            "match_slots": 18
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        }
+      }
+    },
+    "cnn_raw_frame_quality_5frame": {
+      "metrics": {
+        "exact_top1": {
+          "correct": 408,
+          "support": 416,
+          "accuracy": 0.9807692307692307
+        },
+        "exact_top3": {
+          "correct": 414,
+          "support": 416,
+          "accuracy": 0.9951923076923077
+        },
+        "exact_top5": {
+          "correct": 415,
+          "support": 416,
+          "accuracy": 0.9975961538461539
+        },
+        "class_top1": {
+          "correct": 414,
+          "support": 416,
+          "accuracy": 0.9951923076923077
+        },
+        "support": 416,
+        "matches": 52,
+        "match_slots": 416
+      },
+      "by_state": {
+        "alive": {
+          "exact_top1": {
+            "correct": 347,
+            "support": 355,
+            "accuracy": 0.9774647887323944
+          },
+          "exact_top3": {
+            "correct": 353,
+            "support": 355,
+            "accuracy": 0.9943661971830986
+          },
+          "exact_top5": {
+            "correct": 354,
+            "support": 355,
+            "accuracy": 0.9971830985915493
+          },
+          "class_top1": {
+            "correct": 353,
+            "support": 355,
+            "accuracy": 0.9943661971830986
+          },
+          "support": 355,
+          "matches": 52,
+          "match_slots": 355
+        },
+        "down": {
+          "exact_top1": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "exact_top3": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "exact_top5": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "class_top1": {
+            "correct": 43,
+            "support": 43,
+            "accuracy": 1.0
+          },
+          "support": 43,
+          "matches": 25,
+          "match_slots": 43
+        },
+        "unknown": {
+          "exact_top1": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "exact_top3": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "exact_top5": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "class_top1": {
+            "correct": 18,
+            "support": 18,
+            "accuracy": 1.0
+          },
+          "support": 18,
+          "matches": 12,
+          "match_slots": 18
+        }
+      },
+      "by_scope": {
+        "cross_match": {
+          "exact_top1": {
+            "correct": 408,
+            "support": 416,
+            "accuracy": 0.9807692307692307
+          },
+          "exact_top3": {
+            "correct": 414,
+            "support": 416,
+            "accuracy": 0.9951923076923077
+          },
+          "exact_top5": {
+            "correct": 415,
+            "support": 416,
+            "accuracy": 0.9975961538461539
+          },
+          "class_top1": {
+            "correct": 414,
+            "support": 416,
+            "accuracy": 0.9951923076923077
+          },
+          "support": 416,
+          "matches": 52,
+          "match_slots": 416
+        },
+        "within_match_other_timestamp": {
+          "exact_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top3": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top5": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "class_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "support": 0,
+          "matches": 0,
+          "match_slots": 0
+        },
+        "official_only": {
+          "exact_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top3": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "exact_top5": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "class_top1": {
+            "correct": 0,
+            "support": 0,
+            "accuracy": null
+          },
+          "support": 0,
+          "matches": 0,
+          "match_slots": 0
+        }
+      },
+      "by_state_and_scope": {
+        "alive": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 347,
+              "support": 355,
+              "accuracy": 0.9774647887323944
+            },
+            "exact_top3": {
+              "correct": 353,
+              "support": 355,
+              "accuracy": 0.9943661971830986
+            },
+            "exact_top5": {
+              "correct": 354,
+              "support": 355,
+              "accuracy": 0.9971830985915493
+            },
+            "class_top1": {
+              "correct": 353,
+              "support": 355,
+              "accuracy": 0.9943661971830986
+            },
+            "support": 355,
+            "matches": 52,
+            "match_slots": 355
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        },
+        "down": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "exact_top3": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "exact_top5": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "class_top1": {
+              "correct": 43,
+              "support": 43,
+              "accuracy": 1.0
+            },
+            "support": 43,
+            "matches": 25,
+            "match_slots": 43
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        },
+        "unknown": {
+          "cross_match": {
+            "exact_top1": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "exact_top3": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "exact_top5": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "class_top1": {
+              "correct": 18,
+              "support": 18,
+              "accuracy": 1.0
+            },
+            "support": 18,
+            "matches": 12,
+            "match_slots": 18
+          },
+          "within_match_other_timestamp": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          },
+          "official_only": {
+            "exact_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top3": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "exact_top5": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "class_top1": {
+              "correct": 0,
+              "support": 0,
+              "accuracy": null
+            },
+            "support": 0,
+            "matches": 0,
+            "match_slots": 0
+          }
+        }
+      }
+    }
+  },
+  "primary_method": "cnn_raw_frame_quality_5frame",
+  "viewer_default_method": "cnn_raw_frame_quality_5frame",
+  "split_counts": {
+    "train": 135,
+    "validation": 21,
+    "test": 52
+  },
+  "test_crops": 2080,
+  "test_match_slots": 416,
+  "test_weapons": 169,
+  "singleton_training_only": [
+    "Order Blaster Replica",
+    "Order Charger Replica",
+    "Order Dualie Replicas",
+    "Order Stringer Replica"
+  ],
+  "test_unrepresented": [
+    "Order Blaster Replica",
+    "Order Charger Replica",
+    "Order Dualie Replicas",
+    "Order Stringer Replica"
+  ],
+  "per_weapon_split_support": {
+    "52 Gal": {
+      "train": 41,
+      "validation": 5,
+      "test": 6
+    },
+    "52 Gal Deco": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "96 Gal": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "96 Gal Deco": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Aerospray MG": {
+      "train": 35,
+      "validation": 2,
+      "test": 21
+    },
+    "Aerospray RG": {
+      "train": 54,
+      "validation": 7,
+      "test": 18
+    },
+    "Annaki Splattershot Nova": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Ballpoint Splatling": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Ballpoint Splatling Nouveau": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Bamboozler 14 Mk I": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Bamboozler 14 Mk II": {
+      "train": 4,
+      "validation": 1,
+      "test": 1
+    },
+    "Big Swig Roller": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Big Swig Roller Express": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Blaster": {
+      "train": 7,
+      "validation": 0,
+      "test": 1
+    },
+    "Bloblobber": {
+      "train": 26,
+      "validation": 3,
+      "test": 9
+    },
+    "Bloblobber Deco": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Bulbz Tri-Stringer": {
+      "train": 3,
+      "validation": 2,
+      "test": 2
+    },
+    "Carbon Roller": {
+      "train": 5,
+      "validation": 0,
+      "test": 2
+    },
+    "Carbon Roller ANG-L": {
+      "train": 2,
+      "validation": 0,
+      "test": 3
+    },
+    "Carbon Roller Deco": {
+      "train": 11,
+      "validation": 1,
+      "test": 6
+    },
+    "Charcoal Decavitator": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Clash Blaster": {
+      "train": 3,
+      "validation": 0,
+      "test": 1
+    },
+    "Clash Blaster Neo (2)": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Classic Squiffer": {
+      "train": 10,
+      "validation": 4,
+      "test": 4
+    },
+    "Clawz 96 Gal": {
+      "train": 3,
+      "validation": 0,
+      "test": 2
+    },
+    "Colorz Aerospray": {
+      "train": 7,
+      "validation": 0,
+      "test": 4
+    },
+    "Cometz Octobrush": {
+      "train": 2,
+      "validation": 0,
+      "test": 2
+    },
+    "Custom Blaster": {
+      "train": 17,
+      "validation": 2,
+      "test": 3
+    },
+    "Custom Douser Dualies FF": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Custom Dualie Squelchers": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Custom E-liter 4K": {
+      "train": 4,
+      "validation": 0,
+      "test": 3
+    },
+    "Custom E-liter 4K Scope": {
+      "train": 4,
+      "validation": 0,
+      "test": 1
+    },
+    "Custom Explosher": {
+      "train": 10,
+      "validation": 3,
+      "test": 3
+    },
+    "Custom Goo Tuber": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Custom Hydra Splatling": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Custom Jet Squelcher": {
+      "train": 5,
+      "validation": 0,
+      "test": 1
+    },
+    "Custom Range Blaster": {
+      "train": 2,
+      "validation": 1,
+      "test": 2
+    },
+    "Custom Splattershot Jr": {
+      "train": 21,
+      "validation": 3,
+      "test": 8
+    },
+    "Custom Wellstring V": {
+      "train": 3,
+      "validation": 0,
+      "test": 1
+    },
+    "Dapple Dualies": {
+      "train": 2,
+      "validation": 2,
+      "test": 2
+    },
+    "Dapple Dualies Nouveau": {
+      "train": 13,
+      "validation": 3,
+      "test": 8
+    },
+    "Dark Tetra Dualies": {
+      "train": 4,
+      "validation": 2,
+      "test": 2
+    },
+    "Douser Dualies FF": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Dread Wringer": {
+      "train": 3,
+      "validation": 1,
+      "test": 1
+    },
+    "Dread Wringer D": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Dualie Squelchers": {
+      "train": 5,
+      "validation": 4,
+      "test": 2
+    },
+    "Dynamo Roller": {
+      "train": 14,
+      "validation": 2,
+      "test": 2
+    },
+    "E-liter 4K": {
+      "train": 13,
+      "validation": 6,
+      "test": 7
+    },
+    "E-liter 4K Scope": {
+      "train": 5,
+      "validation": 2,
+      "test": 2
+    },
+    "Enperry Splat Dualies": {
+      "train": 13,
+      "validation": 1,
+      "test": 7
+    },
+    "Explosher": {
+      "train": 2,
+      "validation": 0,
+      "test": 3
+    },
+    "Flingza Roller": {
+      "train": 7,
+      "validation": 2,
+      "test": 1
+    },
+    "Foil Flingza Roller": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Foil Squeezer": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Forge Splattershot Pro": {
+      "train": 4,
+      "validation": 1,
+      "test": 3
+    },
+    "Glamorz Splattershot": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Gleamz Blaster": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Glitterz L-3 Nozzlenose": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Glooga Dualies": {
+      "train": 2,
+      "validation": 1,
+      "test": 2
+    },
+    "Glooga Dualies Deco": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Gold Dynamo Roller": {
+      "train": 4,
+      "validation": 0,
+      "test": 3
+    },
+    "Goo Tuber": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "H-3 Nozzlenose": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "H-3 Nozzlenose D": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "H3リールガンSNAK": {
+      "train": 2,
+      "validation": 0,
+      "test": 2
+    },
+    "Heavy Edit Splatling": {
+      "train": 3,
+      "validation": 1,
+      "test": 1
+    },
+    "Heavy Edit Splatling Nouveau": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Heavy Splatling": {
+      "train": 4,
+      "validation": 3,
+      "test": 2
+    },
+    "Heavy Splatling Deco": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Hero Shot Replica": {
+      "train": 3,
+      "validation": 1,
+      "test": 3
+    },
+    "Hoofz Dualie Squelchers": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Hornz Dread Wringer": {
+      "train": 2,
+      "validation": 1,
+      "test": 2
+    },
+    "Hydra Splatling": {
+      "train": 5,
+      "validation": 1,
+      "test": 1
+    },
+    "Inkbrush": {
+      "train": 12,
+      "validation": 2,
+      "test": 3
+    },
+    "Inkbrush Nouveau": {
+      "train": 6,
+      "validation": 1,
+      "test": 6
+    },
+    "Inkline Tri-Stringer": {
+      "train": 5,
+      "validation": 1,
+      "test": 3
+    },
+    "Jet Squelcher": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Jet Squelcher COB-R": {
+      "train": 2,
+      "validation": 1,
+      "test": 2
+    },
+    "Krak-On Splat Roller": {
+      "train": 3,
+      "validation": 1,
+      "test": 1
+    },
+    "L-3 Nozzlenose": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "L-3 Nozzlenose D": {
+      "train": 2,
+      "validation": 0,
+      "test": 3
+    },
+    "Light Tetra Dualies": {
+      "train": 2,
+      "validation": 2,
+      "test": 1
+    },
+    "Luna Blaster": {
+      "train": 3,
+      "validation": 1,
+      "test": 1
+    },
+    "Luna Blaster Neo": {
+      "train": 10,
+      "validation": 4,
+      "test": 1
+    },
+    "Mini Splatling": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Mint Decavitator": {
+      "train": 3,
+      "validation": 0,
+      "test": 2
+    },
+    "N-ZAP 85": {
+      "train": 44,
+      "validation": 6,
+      "test": 12
+    },
+    "N-ZAP 89": {
+      "train": 25,
+      "validation": 5,
+      "test": 11
+    },
+    "Nautilus 47": {
+      "train": 6,
+      "validation": 3,
+      "test": 1
+    },
+    "Nautilus 79": {
+      "train": 3,
+      "validation": 1,
+      "test": 2
+    },
+    "Neo Splash-o-matic": {
+      "train": 14,
+      "validation": 1,
+      "test": 2
+    },
+    "Neo Sploosh-o-matic": {
+      "train": 16,
+      "validation": 1,
+      "test": 3
+    },
+    "New Squiffer": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Octo Shot Replica": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Octobrush": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Octobrush Nouveau": {
+      "train": 10,
+      "validation": 0,
+      "test": 3
+    },
+    "Order Blaster Replica": {
+      "train": 1,
+      "validation": 0,
+      "test": 0
+    },
+    "Order Charger Replica": {
+      "train": 1,
+      "validation": 0,
+      "test": 0
+    },
+    "Order Dualie Replicas": {
+      "train": 1,
+      "validation": 0,
+      "test": 0
+    },
+    "Order Roller Replica": {
+      "train": 2,
+      "validation": 0,
+      "test": 2
+    },
+    "Order Shot Replica": {
+      "train": 5,
+      "validation": 1,
+      "test": 3
+    },
+    "Order Slosher Replica": {
+      "train": 3,
+      "validation": 0,
+      "test": 1
+    },
+    "Order Splatana Replica": {
+      "train": 1,
+      "validation": 0,
+      "test": 1
+    },
+    "Order Splatling Replica": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Order Stringer Replica": {
+      "train": 1,
+      "validation": 0,
+      "test": 0
+    },
+    "Orderbrush Replica": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "PETシューター レプリカ": {
+      "train": 8,
+      "validation": 1,
+      "test": 3
+    },
+    "Painbrush": {
+      "train": 6,
+      "validation": 1,
+      "test": 1
+    },
+    "Painbrush BRN-Z": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Painbrush Nouveau": {
+      "train": 9,
+      "validation": 1,
+      "test": 2
+    },
+    "Patternz Undercover Brella": {
+      "train": 1,
+      "validation": 0,
+      "test": 2
+    },
+    "Planetz Big Swig Roller": {
+      "train": 8,
+      "validation": 1,
+      "test": 4
+    },
+    "REEF-LUX 450": {
+      "train": 10,
+      "validation": 0,
+      "test": 4
+    },
+    "REEF-LUX 450 Deco": {
+      "train": 4,
+      "validation": 1,
+      "test": 1
+    },
+    "REEF-LUX 450 MIL-K": {
+      "train": 5,
+      "validation": 1,
+      "test": 2
+    },
+    "Range Blaster": {
+      "train": 4,
+      "validation": 1,
+      "test": 3
+    },
+    "Rapid Blaster": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Rapid Blaster Deco": {
+      "train": 2,
+      "validation": 1,
+      "test": 1
+    },
+    "Rapid Blaster Pro": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Rapid Blaster Pro Deco": {
+      "train": 4,
+      "validation": 2,
+      "test": 1
+    },
+    "Rapid Blaster Pro WNT-R": {
+      "train": 3,
+      "validation": 1,
+      "test": 1
+    },
+    "Recycled Brella 24 Mk I": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Recycled Brella 24 Mk II": {
+      "train": 2,
+      "validation": 0,
+      "test": 2
+    },
+    "S-BLAST 91": {
+      "train": 7,
+      "validation": 1,
+      "test": 2
+    },
+    "S-BLAST 92": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Slosher": {
+      "train": 4,
+      "validation": 0,
+      "test": 1
+    },
+    "Slosher Deco": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Sloshing Machine": {
+      "train": 5,
+      "validation": 1,
+      "test": 2
+    },
+    "Sloshing Machine Neo": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Snipewriter 5B": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Snipewriter 5H": {
+      "train": 2,
+      "validation": 0,
+      "test": 2
+    },
+    "Sorella Brella": {
+      "train": 2,
+      "validation": 0,
+      "test": 3
+    },
+    "Splash-o-matic": {
+      "train": 9,
+      "validation": 2,
+      "test": 4
+    },
+    "Splash-o-matic GCK-O": {
+      "train": 5,
+      "validation": 0,
+      "test": 2
+    },
+    "Splat Brella": {
+      "train": 2,
+      "validation": 1,
+      "test": 1
+    },
+    "Splat Dualies": {
+      "train": 6,
+      "validation": 1,
+      "test": 3
+    },
+    "Splat Roller": {
+      "train": 16,
+      "validation": 4,
+      "test": 8
+    },
+    "Splatana Stamper": {
+      "train": 4,
+      "validation": 1,
+      "test": 1
+    },
+    "Splatana Stamper Nouveau": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Splatana Wiper": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Splatana Wiper Deco": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Splatana Wiper RUS-T": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Splatterscope": {
+      "train": 4,
+      "validation": 1,
+      "test": 1
+    },
+    "Splattershot": {
+      "train": 32,
+      "validation": 5,
+      "test": 9
+    },
+    "Splattershot Jr.": {
+      "train": 20,
+      "validation": 2,
+      "test": 4
+    },
+    "Splattershot Nova": {
+      "train": 4,
+      "validation": 1,
+      "test": 2
+    },
+    "Splattershot Pro": {
+      "train": 4,
+      "validation": 3,
+      "test": 4
+    },
+    "Splattershot Pro FRZ-N": {
+      "train": 7,
+      "validation": 4,
+      "test": 1
+    },
+    "Sploosh-o-matic": {
+      "train": 25,
+      "validation": 4,
+      "test": 7
+    },
+    "Squeezer": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Stickerz Splatana Stamper": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Tenta Brella": {
+      "train": 2,
+      "validation": 1,
+      "test": 1
+    },
+    "Tenta Brella CRE-M": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Tenta Sorella Brella": {
+      "train": 2,
+      "validation": 1,
+      "test": 1
+    },
+    "Tentatek Splattershot": {
+      "train": 20,
+      "validation": 2,
+      "test": 5
+    },
+    "Torrentz Hydra Splatling": {
+      "train": 2,
+      "validation": 1,
+      "test": 1
+    },
+    "Tri-Slosher": {
+      "train": 2,
+      "validation": 1,
+      "test": 1
+    },
+    "Tri-Slosher Nouveau": {
+      "train": 4,
+      "validation": 1,
+      "test": 2
+    },
+    "Tri-Stringer": {
+      "train": 8,
+      "validation": 2,
+      "test": 3
+    },
+    "Twinklez Splat Dualies": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Undercover Brella": {
+      "train": 2,
+      "validation": 0,
+      "test": 3
+    },
+    "Undercover Sorella Brella": {
+      "train": 2,
+      "validation": 0,
+      "test": 2
+    },
+    "Wellstring V": {
+      "train": 3,
+      "validation": 1,
+      "test": 1
+    },
+    "ZF Splat Charger": {
+      "train": 5,
+      "validation": 1,
+      "test": 1
+    },
+    "ZF Splatterscope": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "Zink Mini Splatling": {
+      "train": 2,
+      "validation": 0,
+      "test": 1
+    },
+    "_Splat Charger": {
+      "train": 3,
+      "validation": 0,
+      "test": 2
+    },
+    "スパッタリーOWL": {
+      "train": 4,
+      "validation": 1,
+      "test": 1
+    },
+    "スプラスコープFRST": {
+      "train": 2,
+      "validation": 1,
+      "test": 1
+    },
+    "スプラスピナーPYTN": {
+      "train": 3,
+      "validation": 1,
+      "test": 2
+    },
+    "スプラチャージャーFRST": {
+      "train": 3,
+      "validation": 1,
+      "test": 1
+    },
+    "ダイナモローラー冥": {
+      "train": 4,
+      "validation": 1,
+      "test": 2
+    },
+    "ヒッセンASH": {
+      "train": 3,
+      "validation": 1,
+      "test": 1
+    }
+  },
+  "untrained_catalog_weapons": [
+    "Order Brella Replica"
+  ],
+  "primary_match_bootstrap_95ci": {
+    "lower": 0.96875,
+    "upper": 0.9927884615384616,
+    "unit": "whole match bootstrap",
+    "matches": 52,
+    "draws": 2000,
+    "seed": 20261004
+  },
+  "primary_whole_match_accuracy": {
+    "correct": 44,
+    "support": 52,
+    "accuracy": 0.8461538461538461,
+    "excluded_incomplete_matches": 0,
+    "definition": "All eight slots correct together; incomplete matches excluded."
+  },
+  "confidence_note": "Uncalibrated softmax / mean probabilities. No Unknown threshold fixed.",
+  "scope_note": "cross_match, not cross_video/cross_session; fixed historical recordings, not untouched newly collected data.",
+  "torch_version": "2.14.1+cpu",
+  "threads": 8,
+  "cpu_latency_ms": {
+    "batch8_median": 5.484063000039896,
+    "batch8_p95": 6.388679599990604,
+    "excludes": "file decoding / capture / crop extraction / OpenCV canonical ROI and resize; model RGB+local tensor preprocessing included"
+  },
+  "test_used_for_selection": false
+}

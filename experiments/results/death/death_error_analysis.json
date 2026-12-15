@@ -1,0 +1,904 @@
+{
+  "selection": {
+    "postprocess": "raw",
+    "threshold": -0.309292894685846
+  },
+  "splits": {
+    "validation": {
+      "errors": 63,
+      "false_positive": 47,
+      "false_negative": 16,
+      "examples": [
+        {
+          "kind": "clean",
+          "frame": 21528,
+          "global_index": 13197,
+          "file": "output_2_21528.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 1.4790291483582072,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "dark",
+          "frame": 21528,
+          "global_index": 13197,
+          "file": "output_2_21528.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 1.4500650033571487,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "bright",
+          "frame": 21528,
+          "global_index": 13197,
+          "file": "output_2_21528.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 1.3869177430779058,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "blur_noise",
+          "frame": 21528,
+          "global_index": 13197,
+          "file": "output_2_21528.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 1.3819238845613495,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "jpeg25",
+          "frame": 21528,
+          "global_index": 13197,
+          "file": "output_2_21528.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 1.3757774704256382,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "shift3",
+          "frame": 21528,
+          "global_index": 13197,
+          "file": "output_2_21528.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 1.3243247684966764,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "shift6",
+          "frame": 21528,
+          "global_index": 13197,
+          "file": "output_2_21528.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 1.0457593415088304,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "scale110",
+          "frame": 21528,
+          "global_index": 13197,
+          "file": "output_2_21528.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 1.0432338351079866,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "clean",
+          "frame": 22997,
+          "global_index": 14526,
+          "file": "output_2_22997.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.9832780203018765,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "dark",
+          "frame": 22997,
+          "global_index": 14526,
+          "file": "output_2_22997.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.975009890032529,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "bright",
+          "frame": 22997,
+          "global_index": 14526,
+          "file": "output_2_22997.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.9595596971472506,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "combined",
+          "frame": 21528,
+          "global_index": 13197,
+          "file": "output_2_21528.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.9515378669151966,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "blur_noise",
+          "frame": 22997,
+          "global_index": 14526,
+          "file": "output_2_22997.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.9380669436485505,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "jpeg25",
+          "frame": 22997,
+          "global_index": 14526,
+          "file": "output_2_22997.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.9061764059779254,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "combined",
+          "frame": 22997,
+          "global_index": 14526,
+          "file": "output_2_22997.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.7211510713252651,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "shift3",
+          "frame": 22997,
+          "global_index": 14526,
+          "file": "output_2_22997.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.678426065877022,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "shift6",
+          "frame": 22997,
+          "global_index": 14526,
+          "file": "output_2_22997.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.6571158173778942,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "bright",
+          "frame": 20482,
+          "global_index": 12198,
+          "file": "output_2_20482.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.5881912487140686,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "clean",
+          "frame": 20482,
+          "global_index": 12198,
+          "file": "output_2_20482.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.5870357621493283,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "dark",
+          "frame": 20482,
+          "global_index": 12198,
+          "file": "output_2_20482.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.5716863103751613,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "jpeg25",
+          "frame": 20482,
+          "global_index": 12198,
+          "file": "output_2_20482.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.5548739842006227,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "scale110",
+          "frame": 22997,
+          "global_index": 14526,
+          "file": "output_2_22997.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.550383415248181,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "blur_noise",
+          "frame": 20482,
+          "global_index": 12198,
+          "file": "output_2_20482.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.5250336210435476,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "scale90",
+          "frame": 21528,
+          "global_index": 13197,
+          "file": "output_2_21528.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.5138405485713524,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "scale90",
+          "frame": 22997,
+          "global_index": 14526,
+          "file": "output_2_22997.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.3901552729340423,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "dark",
+          "frame": 19438,
+          "global_index": 11233,
+          "file": "output_2_19438.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.3580394840666581,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "bright",
+          "frame": 19438,
+          "global_index": 11233,
+          "file": "output_2_19438.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.35098049101210815,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "shift3",
+          "frame": 20482,
+          "global_index": 12198,
+          "file": "output_2_20482.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.34665212282562363,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "clean",
+          "frame": 19438,
+          "global_index": 11233,
+          "file": "output_2_19438.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.34439580829594263,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "jpeg25",
+          "frame": 19438,
+          "global_index": 11233,
+          "file": "output_2_19438.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.24754982882650278,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "bright",
+          "frame": 21215,
+          "global_index": 12884,
+          "file": "output_2_21215.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.2243771234408809,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "blur_noise",
+          "frame": 19438,
+          "global_index": 11233,
+          "file": "output_2_19438.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.21871218518903612,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "shift3",
+          "frame": 19438,
+          "global_index": 11233,
+          "file": "output_2_19438.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.1937694755300372,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "dark",
+          "frame": 21215,
+          "global_index": 12884,
+          "file": "output_2_21215.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.1916450235017071,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "clean",
+          "frame": 21215,
+          "global_index": 12884,
+          "file": "output_2_21215.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.18089065968596807,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "scale110",
+          "frame": 20482,
+          "global_index": 12198,
+          "file": "output_2_20482.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.16384145291534913,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "blur_noise",
+          "frame": 21215,
+          "global_index": 12884,
+          "file": "output_2_21215.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.1441956727438376,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "jpeg25",
+          "frame": 21215,
+          "global_index": 12884,
+          "file": "output_2_21215.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.1306594054177499,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "scale110",
+          "frame": 19438,
+          "global_index": 11233,
+          "file": "output_2_19438.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.11711394896557747,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "scale90",
+          "frame": 20482,
+          "global_index": 12198,
+          "file": "output_2_20482.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.07930707101190104,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "scale110",
+          "frame": 21215,
+          "global_index": 12884,
+          "file": "output_2_21215.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.03026959348281677,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "shift3",
+          "frame": 21215,
+          "global_index": 12884,
+          "file": "output_2_21215.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.017721118742975772,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "shift6",
+          "frame": 19438,
+          "global_index": 11233,
+          "file": "output_2_19438.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": -0.07803624913644769,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "scale90",
+          "frame": 19438,
+          "global_index": 11233,
+          "file": "output_2_19438.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": -0.14465795880282784,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "combined",
+          "frame": 21215,
+          "global_index": 12884,
+          "file": "output_2_21215.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": -0.19006347160823966,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "combined",
+          "frame": 19438,
+          "global_index": 11233,
+          "file": "output_2_19438.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": -0.2509722607674192,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "scale90",
+          "frame": 21215,
+          "global_index": 12884,
+          "file": "output_2_21215.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": -0.2635839575233767,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "combined",
+          "frame": 23290,
+          "global_index": 14757,
+          "file": "output_2_23290.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.5490271897594863,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 22964,
+          "global_index": 14493,
+          "file": "output_2_22964.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.47447162397895726,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "combined",
+          "frame": 23291,
+          "global_index": 14758,
+          "file": "output_2_23291.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.4235869823064421,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "combined",
+          "frame": 21345,
+          "global_index": 13014,
+          "file": "output_2_21345.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.41229818758297665,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 21345,
+          "global_index": 13014,
+          "file": "output_2_21345.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.38948794531780506,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 22962,
+          "global_index": 14491,
+          "file": "output_2_22962.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.3864173940865674,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "combined",
+          "frame": 22965,
+          "global_index": 14494,
+          "file": "output_2_22965.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.3647674712774559,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 22404,
+          "global_index": 13985,
+          "file": "output_2_22404.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.3616140668193011,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "combined",
+          "frame": 21214,
+          "global_index": 12883,
+          "file": "output_2_21214.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.35666234016896237,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "combined",
+          "frame": 22905,
+          "global_index": 14434,
+          "file": "output_2_22905.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.3556207536406514,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 21463,
+          "global_index": 13132,
+          "file": "output_2_21463.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.3430312958606595,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 20962,
+          "global_index": 12678,
+          "file": "output_2_20962.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.3378645290054282,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 20602,
+          "global_index": 12318,
+          "file": "output_2_20602.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.3371063956234859,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 21982,
+          "global_index": 13611,
+          "file": "output_2_21982.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.33151679162187786,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 22498,
+          "global_index": 14079,
+          "file": "output_2_22498.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.310949893767162,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 20598,
+          "global_index": 12314,
+          "file": "output_2_20598.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.31042306243888307,
+          "error_type": "false_negative"
+        }
+      ],
+      "montage": "/home/ubuntu/repos/splatoon_detect/experiments/results/death/death_errors_hog_rbf_validation.png"
+    },
+    "test": {
+      "errors": 25,
+      "false_positive": 9,
+      "false_negative": 16,
+      "examples": [
+        {
+          "kind": "clean",
+          "frame": 26340,
+          "global_index": 17631,
+          "file": "output_2_26340.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.05295132276875414,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "bright",
+          "frame": 26340,
+          "global_index": 17631,
+          "file": "output_2_26340.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.03996317991936915,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "dark",
+          "frame": 26340,
+          "global_index": 17631,
+          "file": "output_2_26340.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": 0.0337204594577194,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "blur_noise",
+          "frame": 26340,
+          "global_index": 17631,
+          "file": "output_2_26340.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": -0.0010142623510032145,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "shift3",
+          "frame": 26340,
+          "global_index": 17631,
+          "file": "output_2_26340.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": -0.008911360356925968,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "jpeg25",
+          "frame": 26340,
+          "global_index": 17631,
+          "file": "output_2_26340.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": -0.01995938847809242,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "shift6",
+          "frame": 26340,
+          "global_index": 17631,
+          "file": "output_2_26340.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": -0.05695988147887898,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "scale110",
+          "frame": 26340,
+          "global_index": 17631,
+          "file": "output_2_26340.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": -0.12996851344909066,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "scale90",
+          "frame": 26340,
+          "global_index": 17631,
+          "file": "output_2_26340.png",
+          "expected": 0,
+          "predicted": 1,
+          "score": -0.2914608234817375,
+          "error_type": "false_positive"
+        },
+        {
+          "kind": "shift6",
+          "frame": 25845,
+          "global_index": 17173,
+          "file": "output_2_25845.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.5721222732050174,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 26481,
+          "global_index": 17772,
+          "file": "output_2_26481.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.4914114268527715,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 26678,
+          "global_index": 17969,
+          "file": "output_2_26678.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.3979292761105079,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 24726,
+          "global_index": 16105,
+          "file": "output_2_24726.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.38760702201770836,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 27239,
+          "global_index": 18485,
+          "file": "output_2_27239.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.37398114011149264,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "combined",
+          "frame": 26993,
+          "global_index": 18239,
+          "file": "output_2_26993.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.3723533610537053,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 27150,
+          "global_index": 18396,
+          "file": "output_2_27150.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.35293080326820336,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 26264,
+          "global_index": 17555,
+          "file": "output_2_26264.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.34700233383868406,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 26342,
+          "global_index": 17633,
+          "file": "output_2_26342.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.3318432338712022,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 24106,
+          "global_index": 15524,
+          "file": "output_2_24106.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.33053529392815506,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 26149,
+          "global_index": 17440,
+          "file": "output_2_26149.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.32967646025820874,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 25075,
+          "global_index": 16454,
+          "file": "output_2_25075.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.32812970796418317,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 26296,
+          "global_index": 17587,
+          "file": "output_2_26296.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.3224830587104601,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 24251,
+          "global_index": 15669,
+          "file": "output_2_24251.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.3198488827228807,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 23840,
+          "global_index": 15258,
+          "file": "output_2_23840.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.31790382965485153,
+          "error_type": "false_negative"
+        },
+        {
+          "kind": "shift6",
+          "frame": 25074,
+          "global_index": 16453,
+          "file": "output_2_25074.png",
+          "expected": 1,
+          "predicted": 0,
+          "score": -0.3165021319736976,
+          "error_type": "false_negative"
+        }
+      ],
+      "montage": "/home/ubuntu/repos/splatoon_detect/experiments/results/death/death_errors_hog_rbf_test.png"
+    }
+  }
+}

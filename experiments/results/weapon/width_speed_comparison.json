@@ -1,0 +1,42 @@
+{
+  "note": "random-input inference-only CPU benchmark; input distribution does not affect conv cost",
+  "threads": 4,
+  "checkpoints": {
+    "full_light": "weapon_cnn/data/session_light_20261216/best.pt",
+    "width075_light": "weapon_cnn/data/session_light_w075_20261216/best.pt"
+  },
+  "full_light": {
+    "batch1_us_per_crop": {
+      "median": 2124.3539999886707,
+      "p95": 2559.174699763389,
+      "repeats": 100
+    },
+    "batch8_us_per_crop": {
+      "median": 1055.2406875490306,
+      "p95": 1311.5749187363688,
+      "repeats": 100
+    },
+    "batch40_us_per_crop": {
+      "median": 616.5413749954496,
+      "p95": 900.5499637532919,
+      "repeats": 100
+    }
+  },
+  "width075_light": {
+    "batch1_us_per_crop": {
+      "median": 1543.6759995282046,
+      "p95": 1875.7157505660869,
+      "repeats": 100
+    },
+    "batch8_us_per_crop": {
+      "median": 924.788687484579,
+      "p95": 1176.4234126019346,
+      "repeats": 100
+    },
+    "batch40_us_per_crop": {
+      "median": 544.4501124998169,
+      "p95": 877.8855150092112,
+      "repeats": 100
+    }
+  }
+}

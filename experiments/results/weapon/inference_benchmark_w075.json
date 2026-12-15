@@ -1,0 +1,62 @@
+{
+  "note": "single-process idle benchmark; batch1 is the closest browser-like death-detection setting",
+  "death": {
+    "hog_rbf_batch1_us_per_frame": {
+      "median_us": 1240.0489999890851,
+      "p95_us": 1383.1348003805033,
+      "repeats": 60
+    },
+    "hog_rbf_batch256_us_per_frame": {
+      "median_us": 423.34819531397727,
+      "p95_us": 432.43037675697593,
+      "repeats": 12
+    },
+    "raw_logistic_batch1_us_per_frame": {
+      "median_us": 635.6599997161538,
+      "p95_us": 2610.1843995547797,
+      "repeats": 60
+    },
+    "raw_logistic_batch256_us_per_frame": {
+      "median_us": 161.51987695245396,
+      "p95_us": 197.4743906250964,
+      "repeats": 12
+    },
+    "cnn_end_to_end_batch1_us_per_frame_torch4": {
+      "median_us": 948.007500028325,
+      "p95_us": 1208.1456499799967,
+      "repeats": 60
+    },
+    "cnn_end_to_end_batch64_us_per_frame_torch4": {
+      "median_us": 243.06781250515996,
+      "p95_us": 303.50427733125684,
+      "repeats": 20
+    },
+    "cnn_inference_only_batch1_us_per_frame_torch4": {
+      "median_us": 698.988499607367,
+      "p95_us": 776.1641501929261,
+      "repeats": 60
+    },
+    "cnn_inference_only_batch64_us_per_frame_torch4": {
+      "median_us": 123.93123436993392,
+      "p95_us": 147.09445391147827,
+      "repeats": 20
+    }
+  },
+  "weapon": {
+    "cnn_inference_batch1_us_per_crop_torch4": {
+      "median_us": 1884.4420001187245,
+      "p95_us": 12091.530950374363,
+      "repeats": 60
+    },
+    "cnn_inference_batch8_us_per_crop_torch4": {
+      "median_us": 770.3855000045223,
+      "p95_us": 814.2566437470576,
+      "repeats": 30
+    },
+    "cnn_inference_batch40_us_per_crop_torch4": {
+      "median_us": 370.73220000820584,
+      "p95_us": 716.1124299989298,
+      "repeats": 20
+    }
+  }
+}

@@ -1,0 +1,807 @@
+{
+  "checkpoint": "weapon_cnn/data/session_light_20261216/best.pt",
+  "checkpoint_epoch": 25,
+  "policies": [
+    "mean",
+    "quality",
+    "median",
+    "trim3_quality",
+    "best_quality",
+    "mean_logit",
+    "quality_logit",
+    "median_logit",
+    "class_max",
+    "quality_state",
+    "trim3_quality_state"
+  ],
+  "validation_support_slots": 175,
+  "test_support_slots": 304,
+  "validation": {
+    "clean": {
+      "mean": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8670270322901862
+      },
+      "quality": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.896216263387325
+      },
+      "median": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.90965419283935
+      },
+      "trim3_quality": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.9067724254301616
+      },
+      "best_quality": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.9038701242208481
+      },
+      "mean_logit": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 5.059817318916321
+      },
+      "quality_logit": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 5.21186544989795
+      },
+      "median_logit": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 5.2633037846429005
+      },
+      "class_max": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8917611830575125
+      },
+      "quality_state": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.9043050317836563
+      },
+      "trim3_quality_state": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.9078431410448892
+      }
+    },
+    "shift2": {
+      "mean": {
+        "top1": 0.9942857142857143,
+        "macro": 0.989010989010989,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.820562070778438
+      },
+      "quality": {
+        "top1": 0.9942857142857143,
+        "macro": 0.989010989010989,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8498221121190733
+      },
+      "median": {
+        "top1": 0.9942857142857143,
+        "macro": 0.989010989010989,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8716146183013916
+      },
+      "trim3_quality": {
+        "top1": 0.9942857142857143,
+        "macro": 0.989010989010989,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8634864853109632
+      },
+      "best_quality": {
+        "top1": 0.9885714285714285,
+        "macro": 0.978021978021978,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8626135537879808
+      },
+      "mean_logit": {
+        "top1": 0.9885714285714285,
+        "macro": 0.978021978021978,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 4.693248607090541
+      },
+      "quality_logit": {
+        "top1": 0.9942857142857143,
+        "macro": 0.989010989010989,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 4.843789787060254
+      },
+      "median_logit": {
+        "top1": 0.9942857142857143,
+        "macro": 0.989010989010989,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 4.898896489824567
+      },
+      "class_max": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.864072373509407
+      },
+      "quality_state": {
+        "top1": 0.9942857142857143,
+        "macro": 0.989010989010989,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8578132604026503
+      },
+      "trim3_quality_state": {
+        "top1": 0.9942857142857143,
+        "macro": 0.989010989010989,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8616963704994747
+      }
+    },
+    "scale92": {
+      "mean": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9862637362637363,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8105091407043593
+      },
+      "quality": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9862637362637363,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8377053813469089
+      },
+      "median": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9862637362637363,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8521554831521851
+      },
+      "trim3_quality": {
+        "top1": 0.9942857142857143,
+        "macro": 0.989010989010989,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8488602300626891
+      },
+      "best_quality": {
+        "top1": 0.9885714285714285,
+        "macro": 0.978021978021978,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8486600430522646
+      },
+      "mean_logit": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9862637362637363,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 4.422300742013114
+      },
+      "quality_logit": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9862637362637363,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 4.563570615414319
+      },
+      "median_logit": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9862637362637363,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 4.607042535373143
+      },
+      "class_max": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9862637362637363,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8393033137491771
+      },
+      "quality_state": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9862637362637363,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8458720526633611
+      },
+      "trim3_quality_state": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9862637362637363,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8503369692393712
+      }
+    },
+    "scale108": {
+      "mean": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8367499599712236
+      },
+      "quality": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8651216337928956
+      },
+      "median": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.878259716459683
+      },
+      "trim3_quality": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8768440675309727
+      },
+      "best_quality": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8748972178356988
+      },
+      "mean_logit": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 4.6498732771192275
+      },
+      "quality_logit": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 4.786788189023474
+      },
+      "median_logit": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 4.827972641672407
+      },
+      "class_max": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8572355989047459
+      },
+      "quality_state": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8737703285529703
+      },
+      "trim3_quality_state": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8769297295808792
+      }
+    },
+    "dark": {
+      "mean": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9862637362637363,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.7395243674516678
+      },
+      "quality": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9862637362637363,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.7673999985551369
+      },
+      "median": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9862637362637363,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.7834343135782651
+      },
+      "trim3_quality": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9862637362637363,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.7817648916159358
+      },
+      "best_quality": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9862637362637363,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.7800673078639166
+      },
+      "mean_logit": {
+        "top1": 0.9828571428571429,
+        "macro": 0.9807692307692307,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 3.739255905151367
+      },
+      "quality_logit": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9862637362637363,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 3.8690897046245354
+      },
+      "median_logit": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9862637362637363,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 3.9286815762519836
+      },
+      "class_max": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9862637362637363,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.7603448806490217
+      },
+      "quality_state": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9862637362637363,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.7763170735612054
+      },
+      "trim3_quality_state": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9862637362637363,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.7810729855724744
+      }
+    },
+    "jpeg30": {
+      "mean": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8557531047718866
+      },
+      "quality": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8845542243920045
+      },
+      "median": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8981896789584841
+      },
+      "trim3_quality": {
+        "top1": 0.9942857142857143,
+        "macro": 0.989010989010989,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8958878981215613
+      },
+      "best_quality": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9835164835164835,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8960464289358684
+      },
+      "mean_logit": {
+        "top1": 0.9942857142857143,
+        "macro": 0.9945054945054945,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 4.950228595733643
+      },
+      "quality_logit": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 5.101849313312703
+      },
+      "median_logit": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 5.1519614083426335
+      },
+      "class_max": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8803643812452043
+      },
+      "quality_state": {
+        "top1": 0.9942857142857143,
+        "macro": 0.9945054945054945,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8927086292872065
+      },
+      "trim3_quality_state": {
+        "top1": 0.9885714285714285,
+        "macro": 0.9835164835164835,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.897096522620746
+      }
+    },
+    "blur_noise": {
+      "mean": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8679615940366473
+      },
+      "quality": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.897316123613574
+      },
+      "median": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.910935458796365
+      },
+      "trim3_quality": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.9081173355238779
+      },
+      "best_quality": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.9048950913974217
+      },
+      "mean_logit": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 5.0542737647465295
+      },
+      "quality_logit": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 5.204649762595774
+      },
+      "median_logit": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 5.2581384481702536
+      },
+      "class_max": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.8915186592510769
+      },
+      "quality_state": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.9054897921600417
+      },
+      "trim3_quality_state": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.9091686453138079
+      }
+    },
+    "combined": {
+      "mean": {
+        "top1": 0.9942857142857143,
+        "macro": 0.989010989010989,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.6945168139679091
+      },
+      "quality": {
+        "top1": 0.9942857142857143,
+        "macro": 0.989010989010989,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.7178664492828198
+      },
+      "median": {
+        "top1": 0.9771428571428571,
+        "macro": 0.9615384615384616,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.7675086908681052
+      },
+      "trim3_quality": {
+        "top1": 0.9942857142857143,
+        "macro": 0.9945054945054945,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.7331251311727932
+      },
+      "best_quality": {
+        "top1": 0.9771428571428571,
+        "macro": 0.9615384615384616,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.7313108705197062
+      },
+      "mean_logit": {
+        "top1": 0.9828571428571429,
+        "macro": 0.9725274725274725,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 3.9768654687064036
+      },
+      "quality_logit": {
+        "top1": 0.9828571428571429,
+        "macro": 0.9725274725274725,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 4.098086740027975
+      },
+      "median_logit": {
+        "top1": 0.9771428571428571,
+        "macro": 0.9615384615384616,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 4.134422135693686
+      },
+      "class_max": {
+        "top1": 0.9942857142857143,
+        "macro": 0.989010989010989,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.7956919646263123
+      },
+      "quality_state": {
+        "top1": 0.9942857142857143,
+        "macro": 0.989010989010989,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.7248390171006929
+      },
+      "trim3_quality_state": {
+        "top1": 1.0,
+        "macro": 1.0,
+        "support": 175,
+        "weapons": 91,
+        "mean_margin": 0.7262712648510933
+      }
+    }
+  },
+  "validation_ranking": [
+    {
+      "policy": "class_max",
+      "clean_top1": 1.0,
+      "clean_macro": 1.0,
+      "stress_mean_top1": 0.9959183673469388,
+      "stress_worst_top1": 0.9885714285714285,
+      "stress_mean_macro": 0.9945054945054945
+    },
+    {
+      "policy": "mean",
+      "clean_top1": 1.0,
+      "clean_macro": 1.0,
+      "stress_mean_top1": 0.9951020408163266,
+      "stress_worst_top1": 0.9885714285714285,
+      "stress_mean_macro": 0.9929356357927787
+    },
+    {
+      "policy": "quality",
+      "clean_top1": 1.0,
+      "clean_macro": 1.0,
+      "stress_mean_top1": 0.9951020408163266,
+      "stress_worst_top1": 0.9885714285714285,
+      "stress_mean_macro": 0.9929356357927787
+    },
+    {
+      "policy": "trim3_quality",
+      "clean_top1": 1.0,
+      "clean_macro": 1.0,
+      "stress_mean_top1": 0.9951020408163266,
+      "stress_worst_top1": 0.9885714285714285,
+      "stress_mean_macro": 0.9925431711145997
+    },
+    {
+      "policy": "quality_state",
+      "clean_top1": 1.0,
+      "clean_macro": 1.0,
+      "stress_mean_top1": 0.9942857142857144,
+      "stress_worst_top1": 0.9885714285714285,
+      "stress_mean_macro": 0.9921507064364208
+    },
+    {
+      "policy": "trim3_quality_state",
+      "clean_top1": 1.0,
+      "clean_macro": 1.0,
+      "stress_mean_top1": 0.9942857142857143,
+      "stress_worst_top1": 0.9885714285714285,
+      "stress_mean_macro": 0.9921507064364208
+    },
+    {
+      "policy": "quality_logit",
+      "clean_top1": 1.0,
+      "clean_macro": 1.0,
+      "stress_mean_top1": 0.9934693877551021,
+      "stress_worst_top1": 0.9828571428571429,
+      "stress_mean_macro": 0.9905808477237049
+    },
+    {
+      "policy": "median",
+      "clean_top1": 1.0,
+      "clean_macro": 1.0,
+      "stress_mean_top1": 0.9926530612244898,
+      "stress_worst_top1": 0.9771428571428571,
+      "stress_mean_macro": 0.989010989010989
+    },
+    {
+      "policy": "median_logit",
+      "clean_top1": 1.0,
+      "clean_macro": 1.0,
+      "stress_mean_top1": 0.9926530612244898,
+      "stress_worst_top1": 0.9771428571428571,
+      "stress_mean_macro": 0.989010989010989
+    },
+    {
+      "policy": "mean_logit",
+      "clean_top1": 1.0,
+      "clean_macro": 1.0,
+      "stress_mean_top1": 0.9910204081632654,
+      "stress_worst_top1": 0.9828571428571429,
+      "stress_mean_macro": 0.9874411302982732
+    },
+    {
+      "policy": "best_quality",
+      "clean_top1": 1.0,
+      "clean_macro": 1.0,
+      "stress_mean_top1": 0.9902040816326529,
+      "stress_worst_top1": 0.9771428571428571,
+      "stress_mean_macro": 0.9839089481946626
+    }
+  ],
+  "selected_policy": "class_max",
+  "test_selected_policy": {
+    "clean": {
+      "top1": 0.9967105263157895,
+      "macro": 0.9883720930232558,
+      "support": 304,
+      "weapons": 86,
+      "mean_margin": 0.8982065581765614
+    },
+    "shift2": {
+      "top1": 0.9967105263157895,
+      "macro": 0.9883720930232558,
+      "support": 304,
+      "weapons": 86,
+      "mean_margin": 0.8757114867238622
+    },
+    "scale92": {
+      "top1": 0.993421052631579,
+      "macro": 0.9767441860465116,
+      "support": 304,
+      "weapons": 86,
+      "mean_margin": 0.8324639666335363
+    },
+    "scale108": {
+      "top1": 0.993421052631579,
+      "macro": 0.9767441860465116,
+      "support": 304,
+      "weapons": 86,
+      "mean_margin": 0.880683754913901
+    },
+    "dark": {
+      "top1": 0.9967105263157895,
+      "macro": 0.9883720930232558,
+      "support": 304,
+      "weapons": 86,
+      "mean_margin": 0.7246249896523199
+    },
+    "jpeg30": {
+      "top1": 0.9967105263157895,
+      "macro": 0.9883720930232558,
+      "support": 304,
+      "weapons": 86,
+      "mean_margin": 0.8889674857062729
+    },
+    "blur_noise": {
+      "top1": 0.9967105263157895,
+      "macro": 0.9883720930232558,
+      "support": 304,
+      "weapons": 86,
+      "mean_margin": 0.9026584175268286
+    },
+    "combined": {
+      "top1": 0.993421052631579,
+      "macro": 0.9844961240310078,
+      "support": 304,
+      "weapons": 86,
+      "mean_margin": 0.7918075723083395
+    }
+  },
+  "test_summary": {
+    "clean_top1": 0.9967105263157895,
+    "stress_mean_top1": 0.9953007518796992,
+    "stress_worst_top1": 0.993421052631579
+  }
+}

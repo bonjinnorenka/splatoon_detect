@@ -1,0 +1,2428 @@
+{
+  "warning": "shipped model was trained under random frame splitting; temporal validation/test are reference numbers, not leakage-free generalization",
+  "preprocessing_note": "linear matches Python training; nearest matches the pre-patch death_detection.js preprocessImage",
+  "production_settings": {
+    "threshold": 0.9,
+    "consecutive": 2,
+    "cooldown_frames": 100
+  },
+  "state_machine_settings": {
+    "threshold": 0.9,
+    "enter_consecutive": 1,
+    "exit_consecutive": 3
+  },
+  "variants": {
+    "linear": {
+      "validation": {
+        "clean": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "tn": 3613,
+                "fp": 0,
+                "fn": 0,
+                "tp": 260,
+                "average_precision": 1.0,
+                "roc_auc": 1.0
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "truth_events": 39,
+                "predicted_events": 39,
+                "truth_detected": 39,
+                "predicted_correct": 39,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.0
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 0.9923076923076923,
+                "f1": 0.9961389961389961,
+                "tn": 3613,
+                "fp": 0,
+                "fn": 2,
+                "tp": 258,
+                "average_precision": 1.0,
+                "roc_auc": 1.0
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "truth_events": 39,
+                "predicted_events": 39,
+                "truth_detected": 39,
+                "predicted_correct": 39,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.02564102564102564
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.46153846153846156,
+            "truth_events": 39,
+            "detected_events": 18,
+            "truth_detected": 18,
+            "correct_detections": 18,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.1111111111111112,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.3130434782608696,
+            "recall": 0.9230769230769231,
+            "truth_events": 39,
+            "detected_events": 115,
+            "truth_detected": 36,
+            "correct_detections": 36,
+            "duplicate_or_false_detections": 79,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.0833333333333333,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "truth_events": 39,
+            "detected_events": 39,
+            "truth_detected": 39,
+            "correct_detections": 39,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 0.0,
+            "mean_detection_delay_frames": 0.02564102564102564,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 54.0502106894972,
+          "model_predict_us_per_frame": 109.45560005159328
+        },
+        "shift3": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 0.9795918367346939,
+                "recall": 0.36923076923076925,
+                "f1": 0.5363128491620112,
+                "tn": 3611,
+                "fp": 2,
+                "fn": 164,
+                "tp": 96,
+                "average_precision": 0.5096873248703815,
+                "roc_auc": 0.631621920841406
+              },
+              "event": {
+                "precision": 0.9574468085106383,
+                "recall": 0.8717948717948718,
+                "truth_events": 39,
+                "predicted_events": 47,
+                "truth_detected": 34,
+                "predicted_correct": 45,
+                "median_detection_delay_frames": 1.0,
+                "mean_detection_delay_frames": 1.588235294117647
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 0.3269230769230769,
+                "f1": 0.4927536231884058,
+                "tn": 3613,
+                "fp": 0,
+                "fn": 175,
+                "tp": 85,
+                "average_precision": 0.5096873248703815,
+                "roc_auc": 0.631621920841406
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 0.8717948717948718,
+                "truth_events": 39,
+                "predicted_events": 44,
+                "truth_detected": 34,
+                "predicted_correct": 44,
+                "median_detection_delay_frames": 1.5,
+                "mean_detection_delay_frames": 1.8235294117647058
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.2564102564102564,
+            "truth_events": 39,
+            "detected_events": 10,
+            "truth_detected": 10,
+            "correct_detections": 10,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 4.0,
+            "mean_detection_delay_frames": 3.2,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.7894736842105263,
+            "recall": 0.38461538461538464,
+            "truth_events": 39,
+            "detected_events": 19,
+            "truth_detected": 15,
+            "correct_detections": 15,
+            "duplicate_or_false_detections": 4,
+            "median_detection_delay_frames": 4.0,
+            "mean_detection_delay_frames": 3.0,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 0.8947368421052632,
+            "recall": 0.8717948717948718,
+            "truth_events": 39,
+            "detected_events": 38,
+            "truth_detected": 34,
+            "correct_detections": 34,
+            "duplicate_or_false_detections": 4,
+            "median_detection_delay_frames": 1.5,
+            "mean_detection_delay_frames": 1.8235294117647058,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 46.809650142030875,
+          "model_predict_us_per_frame": 106.22610405373835
+        },
+        "scale90": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 0.9444444444444444,
+                "recall": 0.13076923076923078,
+                "f1": 0.22972972972972974,
+                "tn": 3611,
+                "fp": 2,
+                "fn": 226,
+                "tp": 34,
+                "average_precision": 0.41461959638883905,
+                "roc_auc": 0.6333336881773085
+              },
+              "event": {
+                "precision": 0.8333333333333334,
+                "recall": 0.23076923076923078,
+                "truth_events": 39,
+                "predicted_events": 12,
+                "truth_detected": 9,
+                "predicted_correct": 10,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.8888888888888888
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 0.09230769230769231,
+                "f1": 0.16901408450704225,
+                "tn": 3613,
+                "fp": 0,
+                "fn": 236,
+                "tp": 24,
+                "average_precision": 0.41461959638883905,
+                "roc_auc": 0.6333336881773085
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 0.1794871794871795,
+                "truth_events": 39,
+                "predicted_events": 9,
+                "truth_detected": 7,
+                "predicted_correct": 9,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 1.0
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.05128205128205128,
+            "truth_events": 39,
+            "detected_events": 2,
+            "truth_detected": 2,
+            "correct_detections": 2,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.0,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.5,
+            "recall": 0.10256410256410256,
+            "truth_events": 39,
+            "detected_events": 8,
+            "truth_detected": 4,
+            "correct_detections": 4,
+            "duplicate_or_false_detections": 4,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 2.25,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 1.0,
+            "recall": 0.1794871794871795,
+            "truth_events": 39,
+            "detected_events": 7,
+            "truth_detected": 7,
+            "correct_detections": 7,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 0.0,
+            "mean_detection_delay_frames": 1.0,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 46.41979938027368,
+          "model_predict_us_per_frame": 107.67025096833224
+        },
+        "scale110": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 0.9508196721311475,
+                "recall": 0.2230769230769231,
+                "f1": 0.3613707165109034,
+                "tn": 3610,
+                "fp": 3,
+                "fn": 202,
+                "tp": 58,
+                "average_precision": 0.3707065866229018,
+                "roc_auc": 0.5204762715833848
+              },
+              "event": {
+                "precision": 0.8,
+                "recall": 0.28205128205128205,
+                "truth_events": 39,
+                "predicted_events": 15,
+                "truth_detected": 11,
+                "predicted_correct": 12,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.7272727272727273
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 0.2076923076923077,
+                "f1": 0.34394904458598724,
+                "tn": 3613,
+                "fp": 0,
+                "fn": 206,
+                "tp": 54,
+                "average_precision": 0.3707065866229018,
+                "roc_auc": 0.5204762715833848
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 0.23076923076923078,
+                "truth_events": 39,
+                "predicted_events": 10,
+                "truth_detected": 9,
+                "predicted_correct": 10,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.6666666666666666
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.15384615384615385,
+            "truth_events": 39,
+            "detected_events": 6,
+            "truth_detected": 6,
+            "correct_detections": 6,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.0,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.3181818181818182,
+            "recall": 0.1794871794871795,
+            "truth_events": 39,
+            "detected_events": 22,
+            "truth_detected": 7,
+            "correct_detections": 7,
+            "duplicate_or_false_detections": 15,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.0,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 1.0,
+            "recall": 0.23076923076923078,
+            "truth_events": 39,
+            "detected_events": 9,
+            "truth_detected": 9,
+            "correct_detections": 9,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 0.0,
+            "mean_detection_delay_frames": 0.6666666666666666,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 46.941562612961114,
+          "model_predict_us_per_frame": 106.9570395043587
+        },
+        "jpeg25": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 0.9923076923076923,
+                "f1": 0.9961389961389961,
+                "tn": 3613,
+                "fp": 0,
+                "fn": 2,
+                "tp": 258,
+                "average_precision": 0.9999852637783673,
+                "roc_auc": 0.9999989354680746
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "truth_events": 39,
+                "predicted_events": 39,
+                "truth_detected": 39,
+                "predicted_correct": 39,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.02564102564102564
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 0.9769230769230769,
+                "f1": 0.9883268482490273,
+                "tn": 3613,
+                "fp": 0,
+                "fn": 6,
+                "tp": 254,
+                "average_precision": 0.9999852637783673,
+                "roc_auc": 0.9999989354680746
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "truth_events": 39,
+                "predicted_events": 39,
+                "truth_detected": 39,
+                "predicted_correct": 39,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.05128205128205128
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.46153846153846156,
+            "truth_events": 39,
+            "detected_events": 18,
+            "truth_detected": 18,
+            "correct_detections": 18,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.2222222222222223,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.3185840707964602,
+            "recall": 0.9230769230769231,
+            "truth_events": 39,
+            "detected_events": 113,
+            "truth_detected": 36,
+            "correct_detections": 36,
+            "duplicate_or_false_detections": 77,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.1666666666666667,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "truth_events": 39,
+            "detected_events": 39,
+            "truth_detected": 39,
+            "correct_detections": 39,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 0.0,
+            "mean_detection_delay_frames": 0.05128205128205128,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 47.33896695060008,
+          "model_predict_us_per_frame": 107.66950038722331
+        },
+        "combined": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 0.9701492537313433,
+                "recall": 0.25,
+                "f1": 0.39755351681957185,
+                "tn": 3611,
+                "fp": 2,
+                "fn": 195,
+                "tp": 65,
+                "average_precision": 0.49630486376395627,
+                "roc_auc": 0.6690380889522878
+              },
+              "event": {
+                "precision": 0.9583333333333334,
+                "recall": 0.8717948717948718,
+                "truth_events": 39,
+                "predicted_events": 48,
+                "truth_detected": 34,
+                "predicted_correct": 46,
+                "median_detection_delay_frames": 1.5,
+                "mean_detection_delay_frames": 2.1176470588235294
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 0.20384615384615384,
+                "f1": 0.33865814696485624,
+                "tn": 3613,
+                "fp": 0,
+                "fn": 207,
+                "tp": 53,
+                "average_precision": 0.49630486376395627,
+                "roc_auc": 0.6690380889522878
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 0.7692307692307693,
+                "truth_events": 39,
+                "predicted_events": 41,
+                "truth_detected": 30,
+                "predicted_correct": 41,
+                "median_detection_delay_frames": 1.0,
+                "mean_detection_delay_frames": 1.8
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.15384615384615385,
+            "truth_events": 39,
+            "detected_events": 6,
+            "truth_detected": 6,
+            "correct_detections": 6,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 3.0,
+            "mean_detection_delay_frames": 3.0,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 1.0,
+            "recall": 0.20512820512820512,
+            "truth_events": 39,
+            "detected_events": 8,
+            "truth_detected": 8,
+            "correct_detections": 8,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 3.5,
+            "mean_detection_delay_frames": 3.5,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 0.8571428571428571,
+            "recall": 0.7692307692307693,
+            "truth_events": 39,
+            "detected_events": 35,
+            "truth_detected": 30,
+            "correct_detections": 30,
+            "duplicate_or_false_detections": 5,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.8,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 46.784543248190865,
+          "model_predict_us_per_frame": 108.36128066105543
+        }
+      },
+      "test": {
+        "clean": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "tn": 3589,
+                "fp": 0,
+                "fn": 0,
+                "tp": 235,
+                "average_precision": 1.0,
+                "roc_auc": 1.0
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "truth_events": 37,
+                "predicted_events": 37,
+                "truth_detected": 37,
+                "predicted_correct": 37,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.0
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "tn": 3589,
+                "fp": 0,
+                "fn": 0,
+                "tp": 235,
+                "average_precision": 1.0,
+                "roc_auc": 1.0
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "truth_events": 37,
+                "predicted_events": 37,
+                "truth_detected": 37,
+                "predicted_correct": 37,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.0
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.43243243243243246,
+            "truth_events": 37,
+            "detected_events": 16,
+            "truth_detected": 16,
+            "correct_detections": 16,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.0625,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.33980582524271846,
+            "recall": 0.9459459459459459,
+            "truth_events": 37,
+            "detected_events": 103,
+            "truth_detected": 35,
+            "correct_detections": 35,
+            "duplicate_or_false_detections": 68,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.0,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "truth_events": 37,
+            "detected_events": 37,
+            "truth_detected": 37,
+            "correct_detections": 37,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 0.0,
+            "mean_detection_delay_frames": 0.0,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 46.810486401608074,
+          "model_predict_us_per_frame": 107.44989801245896
+        },
+        "shift3": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 0.975609756097561,
+                "recall": 0.3404255319148936,
+                "f1": 0.5047318611987381,
+                "tn": 3587,
+                "fp": 2,
+                "fn": 155,
+                "tp": 80,
+                "average_precision": 0.5121179951653048,
+                "roc_auc": 0.6369912795006017
+              },
+              "event": {
+                "precision": 0.9534883720930233,
+                "recall": 0.8378378378378378,
+                "truth_events": 37,
+                "predicted_events": 43,
+                "truth_detected": 31,
+                "predicted_correct": 41,
+                "median_detection_delay_frames": 1.0,
+                "mean_detection_delay_frames": 1.6774193548387097
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 0.31063829787234043,
+                "f1": 0.474025974025974,
+                "tn": 3589,
+                "fp": 0,
+                "fn": 162,
+                "tp": 73,
+                "average_precision": 0.5121179951653048,
+                "roc_auc": 0.6369912795006017
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 0.8108108108108109,
+                "truth_events": 37,
+                "predicted_events": 38,
+                "truth_detected": 30,
+                "predicted_correct": 38,
+                "median_detection_delay_frames": 1.0,
+                "mean_detection_delay_frames": 1.5666666666666667
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.24324324324324326,
+            "truth_events": 37,
+            "detected_events": 9,
+            "truth_detected": 9,
+            "correct_detections": 9,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 4.0,
+            "mean_detection_delay_frames": 3.7777777777777777,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.8571428571428571,
+            "recall": 0.32432432432432434,
+            "truth_events": 37,
+            "detected_events": 14,
+            "truth_detected": 12,
+            "correct_detections": 12,
+            "duplicate_or_false_detections": 2,
+            "median_detection_delay_frames": 3.5,
+            "mean_detection_delay_frames": 3.4166666666666665,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 0.8571428571428571,
+            "recall": 0.8108108108108109,
+            "truth_events": 37,
+            "detected_events": 35,
+            "truth_detected": 30,
+            "correct_detections": 30,
+            "duplicate_or_false_detections": 5,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.5666666666666667,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 46.8132468619203,
+          "model_predict_us_per_frame": 107.90872280314265
+        },
+        "scale90": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 0.9767441860465116,
+                "recall": 0.17872340425531916,
+                "f1": 0.302158273381295,
+                "tn": 3588,
+                "fp": 1,
+                "fn": 193,
+                "tp": 42,
+                "average_precision": 0.4338805346545779,
+                "roc_auc": 0.6331876952627116
+              },
+              "event": {
+                "precision": 0.9166666666666666,
+                "recall": 0.2972972972972973,
+                "truth_events": 37,
+                "predicted_events": 12,
+                "truth_detected": 11,
+                "predicted_correct": 11,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.36363636363636365
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 0.14893617021276595,
+                "f1": 0.25925925925925924,
+                "tn": 3589,
+                "fp": 0,
+                "fn": 200,
+                "tp": 35,
+                "average_precision": 0.4338805346545779,
+                "roc_auc": 0.6331876952627116
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 0.21621621621621623,
+                "truth_events": 37,
+                "predicted_events": 9,
+                "truth_detected": 8,
+                "predicted_correct": 9,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.5
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.10810810810810811,
+            "truth_events": 37,
+            "detected_events": 4,
+            "truth_detected": 4,
+            "correct_detections": 4,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 2.0,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.38461538461538464,
+            "recall": 0.13513513513513514,
+            "truth_events": 37,
+            "detected_events": 13,
+            "truth_detected": 5,
+            "correct_detections": 5,
+            "duplicate_or_false_detections": 8,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.8,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 1.0,
+            "recall": 0.21621621621621623,
+            "truth_events": 37,
+            "detected_events": 8,
+            "truth_detected": 8,
+            "correct_detections": 8,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 0.0,
+            "mean_detection_delay_frames": 0.5,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 46.686054393435235,
+          "model_predict_us_per_frame": 109.17243645376041
+        },
+        "scale110": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 0.9743589743589743,
+                "recall": 0.16170212765957448,
+                "f1": 0.2773722627737226,
+                "tn": 3588,
+                "fp": 1,
+                "fn": 197,
+                "tp": 38,
+                "average_precision": 0.4817968892381509,
+                "roc_auc": 0.7130013101498075
+              },
+              "event": {
+                "precision": 0.9411764705882353,
+                "recall": 0.35135135135135137,
+                "truth_events": 37,
+                "predicted_events": 17,
+                "truth_detected": 13,
+                "predicted_correct": 16,
+                "median_detection_delay_frames": 1.0,
+                "mean_detection_delay_frames": 1.1538461538461537
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 0.11914893617021277,
+                "f1": 0.21292775665399238,
+                "tn": 3589,
+                "fp": 0,
+                "fn": 207,
+                "tp": 28,
+                "average_precision": 0.4817968892381509,
+                "roc_auc": 0.7130013101498075
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 0.32432432432432434,
+                "truth_events": 37,
+                "predicted_events": 17,
+                "truth_detected": 12,
+                "predicted_correct": 17,
+                "median_detection_delay_frames": 2.0,
+                "mean_detection_delay_frames": 1.5
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.05405405405405406,
+            "truth_events": 37,
+            "detected_events": 2,
+            "truth_detected": 2,
+            "correct_detections": 2,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 4.0,
+            "mean_detection_delay_frames": 4.0,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 1.0,
+            "recall": 0.05405405405405406,
+            "truth_events": 37,
+            "detected_events": 2,
+            "truth_detected": 2,
+            "correct_detections": 2,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 4.0,
+            "mean_detection_delay_frames": 4.0,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 1.0,
+            "recall": 0.32432432432432434,
+            "truth_events": 37,
+            "detected_events": 12,
+            "truth_detected": 12,
+            "correct_detections": 12,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 2.0,
+            "mean_detection_delay_frames": 1.5,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 47.14491448744963,
+          "model_predict_us_per_frame": 109.18733498945426
+        },
+        "jpeg25": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "tn": 3589,
+                "fp": 0,
+                "fn": 0,
+                "tp": 235,
+                "average_precision": 1.0,
+                "roc_auc": 1.0
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "truth_events": 37,
+                "predicted_events": 37,
+                "truth_detected": 37,
+                "predicted_correct": 37,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.0
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "tn": 3589,
+                "fp": 0,
+                "fn": 0,
+                "tp": 235,
+                "average_precision": 1.0,
+                "roc_auc": 1.0
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "truth_events": 37,
+                "predicted_events": 37,
+                "truth_detected": 37,
+                "predicted_correct": 37,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.0
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.43243243243243246,
+            "truth_events": 37,
+            "detected_events": 16,
+            "truth_detected": 16,
+            "correct_detections": 16,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.0625,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.33980582524271846,
+            "recall": 0.9459459459459459,
+            "truth_events": 37,
+            "detected_events": 103,
+            "truth_detected": 35,
+            "correct_detections": 35,
+            "duplicate_or_false_detections": 68,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.0,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "truth_events": 37,
+            "detected_events": 37,
+            "truth_detected": 37,
+            "correct_detections": 37,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 0.0,
+            "mean_detection_delay_frames": 0.0,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 47.280387029234866,
+          "model_predict_us_per_frame": 108.99213023008868
+        },
+        "combined": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 0.9571428571428572,
+                "recall": 0.2851063829787234,
+                "f1": 0.43934426229508194,
+                "tn": 3586,
+                "fp": 3,
+                "fn": 168,
+                "tp": 67,
+                "average_precision": 0.5018596441702743,
+                "roc_auc": 0.6595282275036607
+              },
+              "event": {
+                "precision": 0.9285714285714286,
+                "recall": 0.8378378378378378,
+                "truth_events": 37,
+                "predicted_events": 42,
+                "truth_detected": 31,
+                "predicted_correct": 39,
+                "median_detection_delay_frames": 1.0,
+                "mean_detection_delay_frames": 1.5483870967741935
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 0.2127659574468085,
+                "f1": 0.3508771929824561,
+                "tn": 3589,
+                "fp": 0,
+                "fn": 185,
+                "tp": 50,
+                "average_precision": 0.5018596441702743,
+                "roc_auc": 0.6595282275036607
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 0.7567567567567568,
+                "truth_events": 37,
+                "predicted_events": 32,
+                "truth_detected": 28,
+                "predicted_correct": 32,
+                "median_detection_delay_frames": 2.0,
+                "mean_detection_delay_frames": 1.9642857142857142
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.1891891891891892,
+            "truth_events": 37,
+            "detected_events": 7,
+            "truth_detected": 7,
+            "correct_detections": 7,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 2.0,
+            "mean_detection_delay_frames": 2.2857142857142856,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.9,
+            "recall": 0.24324324324324326,
+            "truth_events": 37,
+            "detected_events": 10,
+            "truth_detected": 9,
+            "correct_detections": 9,
+            "duplicate_or_false_detections": 1,
+            "median_detection_delay_frames": 3.0,
+            "mean_detection_delay_frames": 2.5555555555555554,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 0.9032258064516129,
+            "recall": 0.7567567567567568,
+            "truth_events": 37,
+            "detected_events": 31,
+            "truth_detected": 28,
+            "correct_detections": 28,
+            "duplicate_or_false_detections": 3,
+            "median_detection_delay_frames": 2.0,
+            "mean_detection_delay_frames": 1.9642857142857142,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 46.85674398545047,
+          "model_predict_us_per_frame": 107.16174215489423
+        }
+      }
+    },
+    "nearest": {
+      "validation": {
+        "clean": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 0.9950738916256158,
+                "recall": 0.7769230769230769,
+                "f1": 0.8725701943844493,
+                "tn": 3612,
+                "fp": 1,
+                "fn": 58,
+                "tp": 202,
+                "average_precision": 0.8759482895091214,
+                "roc_auc": 0.9044454853201046
+              },
+              "event": {
+                "precision": 0.9714285714285714,
+                "recall": 0.8461538461538461,
+                "truth_events": 39,
+                "predicted_events": 35,
+                "truth_detected": 33,
+                "predicted_correct": 34,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.42424242424242425
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 0.7538461538461538,
+                "f1": 0.8596491228070176,
+                "tn": 3613,
+                "fp": 0,
+                "fn": 64,
+                "tp": 196,
+                "average_precision": 0.8759482895091214,
+                "roc_auc": 0.9044454853201046
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 0.8461538461538461,
+                "truth_events": 39,
+                "predicted_events": 34,
+                "truth_detected": 33,
+                "predicted_correct": 34,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.5454545454545454
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.358974358974359,
+            "truth_events": 39,
+            "detected_events": 14,
+            "truth_detected": 14,
+            "correct_detections": 14,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.7142857142857142,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.3493975903614458,
+            "recall": 0.7435897435897436,
+            "truth_events": 39,
+            "detected_events": 83,
+            "truth_detected": 29,
+            "correct_detections": 29,
+            "duplicate_or_false_detections": 54,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.5517241379310345,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 1.0,
+            "recall": 0.8461538461538461,
+            "truth_events": 39,
+            "detected_events": 33,
+            "truth_detected": 33,
+            "correct_detections": 33,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 0.0,
+            "mean_detection_delay_frames": 0.5454545454545454,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 37.15287787228868,
+          "model_predict_us_per_frame": 109.028208107324
+        },
+        "shift3": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 0.9339622641509434,
+                "recall": 0.38076923076923075,
+                "f1": 0.5409836065573771,
+                "tn": 3606,
+                "fp": 7,
+                "fn": 161,
+                "tp": 99,
+                "average_precision": 0.5231105198419682,
+                "roc_auc": 0.6304040963188486
+              },
+              "event": {
+                "precision": 0.8703703703703703,
+                "recall": 0.9487179487179487,
+                "truth_events": 39,
+                "predicted_events": 54,
+                "truth_detected": 37,
+                "predicted_correct": 47,
+                "median_detection_delay_frames": 1.0,
+                "mean_detection_delay_frames": 1.5945945945945945
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 0.9885057471264368,
+                "recall": 0.33076923076923076,
+                "f1": 0.4956772334293948,
+                "tn": 3612,
+                "fp": 1,
+                "fn": 174,
+                "tp": 86,
+                "average_precision": 0.5231105198419682,
+                "roc_auc": 0.6304040963188486
+              },
+              "event": {
+                "precision": 0.9787234042553191,
+                "recall": 0.9487179487179487,
+                "truth_events": 39,
+                "predicted_events": 47,
+                "truth_detected": 37,
+                "predicted_correct": 46,
+                "median_detection_delay_frames": 1.0,
+                "mean_detection_delay_frames": 1.8108108108108107
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.2564102564102564,
+            "truth_events": 39,
+            "detected_events": 10,
+            "truth_detected": 10,
+            "correct_detections": 10,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 4.5,
+            "mean_detection_delay_frames": 4.3,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.85,
+            "recall": 0.4358974358974359,
+            "truth_events": 39,
+            "detected_events": 20,
+            "truth_detected": 17,
+            "correct_detections": 17,
+            "duplicate_or_false_detections": 3,
+            "median_detection_delay_frames": 5.0,
+            "mean_detection_delay_frames": 3.8823529411764706,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 0.8604651162790697,
+            "recall": 0.9487179487179487,
+            "truth_events": 39,
+            "detected_events": 43,
+            "truth_detected": 37,
+            "correct_detections": 37,
+            "duplicate_or_false_detections": 6,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.8108108108108107,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 37.73381900347168,
+          "model_predict_us_per_frame": 108.71366227730628
+        },
+        "scale90": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 0.9915254237288136,
+                "recall": 0.45,
+                "f1": 0.6190476190476191,
+                "tn": 3612,
+                "fp": 1,
+                "fn": 143,
+                "tp": 117,
+                "average_precision": 0.6896827709066975,
+                "roc_auc": 0.7878920138814963
+              },
+              "event": {
+                "precision": 0.9642857142857143,
+                "recall": 0.6153846153846154,
+                "truth_events": 39,
+                "predicted_events": 28,
+                "truth_detected": 24,
+                "predicted_correct": 27,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.4583333333333333
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 0.39615384615384613,
+                "f1": 0.5674931129476584,
+                "tn": 3613,
+                "fp": 0,
+                "fn": 157,
+                "tp": 103,
+                "average_precision": 0.6896827709066975,
+                "roc_auc": 0.7878920138814963
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 0.48717948717948717,
+                "truth_events": 39,
+                "predicted_events": 21,
+                "truth_detected": 19,
+                "predicted_correct": 21,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.2631578947368421
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.2564102564102564,
+            "truth_events": 39,
+            "detected_events": 10,
+            "truth_detected": 10,
+            "correct_detections": 10,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.7,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.38461538461538464,
+            "recall": 0.38461538461538464,
+            "truth_events": 39,
+            "detected_events": 39,
+            "truth_detected": 15,
+            "correct_detections": 15,
+            "duplicate_or_false_detections": 24,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.4,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 1.0,
+            "recall": 0.48717948717948717,
+            "truth_events": 39,
+            "detected_events": 19,
+            "truth_detected": 19,
+            "correct_detections": 19,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 0.0,
+            "mean_detection_delay_frames": 0.2631578947368421,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 37.79252233406619,
+          "model_predict_us_per_frame": 109.64857681377242
+        },
+        "scale110": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 0.8205128205128205,
+                "recall": 0.12307692307692308,
+                "f1": 0.2140468227424749,
+                "tn": 3606,
+                "fp": 7,
+                "fn": 228,
+                "tp": 32,
+                "average_precision": 0.25777593145822586,
+                "roc_auc": 0.4639315293065639
+              },
+              "event": {
+                "precision": 0.7222222222222222,
+                "recall": 0.23076923076923078,
+                "truth_events": 39,
+                "predicted_events": 18,
+                "truth_detected": 9,
+                "predicted_correct": 13,
+                "median_detection_delay_frames": 1.0,
+                "mean_detection_delay_frames": 1.3333333333333333
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 0.9642857142857143,
+                "recall": 0.10384615384615385,
+                "f1": 0.1875,
+                "tn": 3612,
+                "fp": 1,
+                "fn": 233,
+                "tp": 27,
+                "average_precision": 0.25777593145822586,
+                "roc_auc": 0.4639315293065639
+              },
+              "event": {
+                "precision": 0.9333333333333333,
+                "recall": 0.23076923076923078,
+                "truth_events": 39,
+                "predicted_events": 15,
+                "truth_detected": 9,
+                "predicted_correct": 14,
+                "median_detection_delay_frames": 1.0,
+                "mean_detection_delay_frames": 1.6666666666666667
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.07692307692307693,
+            "truth_events": 39,
+            "detected_events": 3,
+            "truth_detected": 3,
+            "correct_detections": 3,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 2.3333333333333335,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.6,
+            "recall": 0.07692307692307693,
+            "truth_events": 39,
+            "detected_events": 5,
+            "truth_detected": 3,
+            "correct_detections": 3,
+            "duplicate_or_false_detections": 2,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 2.3333333333333335,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 0.8181818181818182,
+            "recall": 0.23076923076923078,
+            "truth_events": 39,
+            "detected_events": 11,
+            "truth_detected": 9,
+            "correct_detections": 9,
+            "duplicate_or_false_detections": 2,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.6666666666666667,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 37.2145460882149,
+          "model_predict_us_per_frame": 107.9092068164585
+        },
+        "jpeg25": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 0.8153846153846154,
+                "f1": 0.8983050847457628,
+                "tn": 3613,
+                "fp": 0,
+                "fn": 48,
+                "tp": 212,
+                "average_precision": 0.8807177392704005,
+                "roc_auc": 0.9068119397900744
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 0.8461538461538461,
+                "truth_events": 39,
+                "predicted_events": 34,
+                "truth_detected": 33,
+                "predicted_correct": 34,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.15151515151515152
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 0.7769230769230769,
+                "f1": 0.8744588744588745,
+                "tn": 3613,
+                "fp": 0,
+                "fn": 58,
+                "tp": 202,
+                "average_precision": 0.8807177392704005,
+                "roc_auc": 0.9068119397900744
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 0.8461538461538461,
+                "truth_events": 39,
+                "predicted_events": 34,
+                "truth_detected": 33,
+                "predicted_correct": 34,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.3939393939393939
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.38461538461538464,
+            "truth_events": 39,
+            "detected_events": 15,
+            "truth_detected": 15,
+            "correct_detections": 15,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.6666666666666667,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.3522727272727273,
+            "recall": 0.7948717948717948,
+            "truth_events": 39,
+            "detected_events": 88,
+            "truth_detected": 31,
+            "correct_detections": 31,
+            "duplicate_or_false_detections": 57,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.6451612903225807,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 0.9705882352941176,
+            "recall": 0.8461538461538461,
+            "truth_events": 39,
+            "detected_events": 34,
+            "truth_detected": 33,
+            "correct_detections": 33,
+            "duplicate_or_false_detections": 1,
+            "median_detection_delay_frames": 0.0,
+            "mean_detection_delay_frames": 0.3939393939393939,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 37.42973483081735,
+          "model_predict_us_per_frame": 110.2526323263506
+        },
+        "combined": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 0.9571428571428572,
+                "recall": 0.25769230769230766,
+                "f1": 0.40606060606060607,
+                "tn": 3610,
+                "fp": 3,
+                "fn": 193,
+                "tp": 67,
+                "average_precision": 0.47077974469942807,
+                "roc_auc": 0.6558676999723222
+              },
+              "event": {
+                "precision": 0.9302325581395349,
+                "recall": 0.8461538461538461,
+                "truth_events": 39,
+                "predicted_events": 43,
+                "truth_detected": 33,
+                "predicted_correct": 40,
+                "median_detection_delay_frames": 1.0,
+                "mean_detection_delay_frames": 2.212121212121212
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 0.20384615384615384,
+                "f1": 0.33865814696485624,
+                "tn": 3613,
+                "fp": 0,
+                "fn": 207,
+                "tp": 53,
+                "average_precision": 0.47077974469942807,
+                "roc_auc": 0.6558676999723222
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 0.7692307692307693,
+                "truth_events": 39,
+                "predicted_events": 35,
+                "truth_detected": 30,
+                "predicted_correct": 35,
+                "median_detection_delay_frames": 2.0,
+                "mean_detection_delay_frames": 2.3666666666666667
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.1794871794871795,
+            "truth_events": 39,
+            "detected_events": 7,
+            "truth_detected": 7,
+            "correct_detections": 7,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 4.0,
+            "mean_detection_delay_frames": 4.0,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 1.0,
+            "recall": 0.2564102564102564,
+            "truth_events": 39,
+            "detected_events": 10,
+            "truth_detected": 10,
+            "correct_detections": 10,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 3.5,
+            "mean_detection_delay_frames": 3.5,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 0.9375,
+            "recall": 0.7692307692307693,
+            "truth_events": 39,
+            "detected_events": 32,
+            "truth_detected": 30,
+            "correct_detections": 30,
+            "duplicate_or_false_detections": 2,
+            "median_detection_delay_frames": 2.0,
+            "mean_detection_delay_frames": 2.3666666666666667,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 37.84748128084425,
+          "model_predict_us_per_frame": 108.23432532911963
+        }
+      },
+      "test": {
+        "clean": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 0.986784140969163,
+                "recall": 0.9531914893617022,
+                "f1": 0.9696969696969697,
+                "tn": 3586,
+                "fp": 3,
+                "fn": 11,
+                "tp": 224,
+                "average_precision": 0.9867538449362854,
+                "roc_auc": 0.9957766935612954
+              },
+              "event": {
+                "precision": 0.926829268292683,
+                "recall": 1.0,
+                "truth_events": 37,
+                "predicted_events": 41,
+                "truth_detected": 37,
+                "predicted_correct": 38,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.1891891891891892
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 0.9276595744680851,
+                "f1": 0.9624724061810155,
+                "tn": 3589,
+                "fp": 0,
+                "fn": 17,
+                "tp": 218,
+                "average_precision": 0.9867538449362854,
+                "roc_auc": 0.9957766935612954
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 0.972972972972973,
+                "truth_events": 37,
+                "predicted_events": 37,
+                "truth_detected": 36,
+                "predicted_correct": 37,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.027777777777777776
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.43243243243243246,
+            "truth_events": 37,
+            "detected_events": 16,
+            "truth_detected": 16,
+            "correct_detections": 16,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.5,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.3655913978494624,
+            "recall": 0.918918918918919,
+            "truth_events": 37,
+            "detected_events": 93,
+            "truth_detected": 34,
+            "correct_detections": 34,
+            "duplicate_or_false_detections": 59,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.2941176470588236,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 1.0,
+            "recall": 0.972972972972973,
+            "truth_events": 37,
+            "detected_events": 36,
+            "truth_detected": 36,
+            "correct_detections": 36,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 0.0,
+            "mean_detection_delay_frames": 0.027777777777777776,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 37.19617625507019,
+          "model_predict_us_per_frame": 107.38478817984287
+        },
+        "shift3": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 0.968421052631579,
+                "recall": 0.39148936170212767,
+                "f1": 0.5575757575757576,
+                "tn": 3586,
+                "fp": 3,
+                "fn": 143,
+                "tp": 92,
+                "average_precision": 0.545149129682723,
+                "roc_auc": 0.6449043472074838
+              },
+              "event": {
+                "precision": 0.9361702127659575,
+                "recall": 0.918918918918919,
+                "truth_events": 37,
+                "predicted_events": 47,
+                "truth_detected": 34,
+                "predicted_correct": 44,
+                "median_detection_delay_frames": 1.0,
+                "mean_detection_delay_frames": 1.9705882352941178
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 0.975,
+                "recall": 0.33191489361702126,
+                "f1": 0.49523809523809526,
+                "tn": 3587,
+                "fp": 2,
+                "fn": 157,
+                "tp": 78,
+                "average_precision": 0.545149129682723,
+                "roc_auc": 0.6449043472074838
+              },
+              "event": {
+                "precision": 0.9512195121951219,
+                "recall": 0.8378378378378378,
+                "truth_events": 37,
+                "predicted_events": 41,
+                "truth_detected": 31,
+                "predicted_correct": 39,
+                "median_detection_delay_frames": 1.0,
+                "mean_detection_delay_frames": 2.096774193548387
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.2702702702702703,
+            "truth_events": 37,
+            "detected_events": 10,
+            "truth_detected": 10,
+            "correct_detections": 10,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 4.0,
+            "mean_detection_delay_frames": 3.8,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.7777777777777778,
+            "recall": 0.3783783783783784,
+            "truth_events": 37,
+            "detected_events": 18,
+            "truth_detected": 14,
+            "correct_detections": 14,
+            "duplicate_or_false_detections": 4,
+            "median_detection_delay_frames": 3.5,
+            "mean_detection_delay_frames": 3.5,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 0.8378378378378378,
+            "recall": 0.8378378378378378,
+            "truth_events": 37,
+            "detected_events": 37,
+            "truth_detected": 31,
+            "correct_detections": 31,
+            "duplicate_or_false_detections": 6,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 2.096774193548387,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 37.188078974983405,
+          "model_predict_us_per_frame": 108.15665167365867
+        },
+        "scale90": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 0.9758064516129032,
+                "recall": 0.5148936170212766,
+                "f1": 0.6740947075208914,
+                "tn": 3586,
+                "fp": 3,
+                "fn": 114,
+                "tp": 121,
+                "average_precision": 0.6206797262925356,
+                "roc_auc": 0.6969570140440946
+              },
+              "event": {
+                "precision": 0.9,
+                "recall": 0.6216216216216216,
+                "truth_events": 37,
+                "predicted_events": 30,
+                "truth_detected": 23,
+                "predicted_correct": 27,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.08695652173913043
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 0.4978723404255319,
+                "f1": 0.6647727272727273,
+                "tn": 3589,
+                "fp": 0,
+                "fn": 118,
+                "tp": 117,
+                "average_precision": 0.6206797262925356,
+                "roc_auc": 0.6969570140440946
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 0.6216216216216216,
+                "truth_events": 37,
+                "predicted_events": 27,
+                "truth_detected": 23,
+                "predicted_correct": 27,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.13043478260869565
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.2972972972972973,
+            "truth_events": 37,
+            "detected_events": 11,
+            "truth_detected": 11,
+            "correct_detections": 11,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.0,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.35555555555555557,
+            "recall": 0.43243243243243246,
+            "truth_events": 37,
+            "detected_events": 45,
+            "truth_detected": 16,
+            "correct_detections": 16,
+            "duplicate_or_false_detections": 29,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.0,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 0.9583333333333334,
+            "recall": 0.6216216216216216,
+            "truth_events": 37,
+            "detected_events": 24,
+            "truth_detected": 23,
+            "correct_detections": 23,
+            "duplicate_or_false_detections": 1,
+            "median_detection_delay_frames": 0.0,
+            "mean_detection_delay_frames": 0.13043478260869565,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 37.18466631801839,
+          "model_predict_us_per_frame": 109.63406929910877
+        },
+        "scale110": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 0.9736842105263158,
+                "recall": 0.1574468085106383,
+                "f1": 0.27106227106227104,
+                "tn": 3588,
+                "fp": 1,
+                "fn": 198,
+                "tp": 37,
+                "average_precision": 0.4390756321105481,
+                "roc_auc": 0.6643491045333555
+              },
+              "event": {
+                "precision": 0.9333333333333333,
+                "recall": 0.32432432432432434,
+                "truth_events": 37,
+                "predicted_events": 15,
+                "truth_detected": 12,
+                "predicted_correct": 14,
+                "median_detection_delay_frames": 1.0,
+                "mean_detection_delay_frames": 1.4166666666666667
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 1.0,
+                "recall": 0.08936170212765958,
+                "f1": 0.1640625,
+                "tn": 3589,
+                "fp": 0,
+                "fn": 214,
+                "tp": 21,
+                "average_precision": 0.4390756321105481,
+                "roc_auc": 0.6643491045333555
+              },
+              "event": {
+                "precision": 1.0,
+                "recall": 0.2702702702702703,
+                "truth_events": 37,
+                "predicted_events": 15,
+                "truth_detected": 10,
+                "predicted_correct": 15,
+                "median_detection_delay_frames": 1.0,
+                "mean_detection_delay_frames": 1.5
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.02702702702702703,
+            "truth_events": 37,
+            "detected_events": 1,
+            "truth_detected": 1,
+            "correct_detections": 1,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 3.0,
+            "mean_detection_delay_frames": 3.0,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.6666666666666666,
+            "recall": 0.05405405405405406,
+            "truth_events": 37,
+            "detected_events": 3,
+            "truth_detected": 2,
+            "correct_detections": 2,
+            "duplicate_or_false_detections": 1,
+            "median_detection_delay_frames": 2.5,
+            "mean_detection_delay_frames": 2.5,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 0.7692307692307693,
+            "recall": 0.2702702702702703,
+            "truth_events": 37,
+            "detected_events": 13,
+            "truth_detected": 10,
+            "correct_detections": 10,
+            "duplicate_or_false_detections": 3,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.5,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 37.457941422603675,
+          "model_predict_us_per_frame": 108.26396940370294
+        },
+        "jpeg25": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 0.986784140969163,
+                "recall": 0.9531914893617022,
+                "f1": 0.9696969696969697,
+                "tn": 3586,
+                "fp": 3,
+                "fn": 11,
+                "tp": 224,
+                "average_precision": 0.9869873543487786,
+                "roc_auc": 0.9956035877948578
+              },
+              "event": {
+                "precision": 0.9285714285714286,
+                "recall": 1.0,
+                "truth_events": 37,
+                "predicted_events": 42,
+                "truth_detected": 37,
+                "predicted_correct": 39,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.05405405405405406
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 0.9954545454545455,
+                "recall": 0.9319148936170213,
+                "f1": 0.9626373626373627,
+                "tn": 3588,
+                "fp": 1,
+                "fn": 16,
+                "tp": 219,
+                "average_precision": 0.9869873543487786,
+                "roc_auc": 0.9956035877948578
+              },
+              "event": {
+                "precision": 0.9736842105263158,
+                "recall": 0.972972972972973,
+                "truth_events": 37,
+                "predicted_events": 38,
+                "truth_detected": 36,
+                "predicted_correct": 37,
+                "median_detection_delay_frames": 0.0,
+                "mean_detection_delay_frames": 0.027777777777777776
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.43243243243243246,
+            "truth_events": 37,
+            "detected_events": 16,
+            "truth_detected": 16,
+            "correct_detections": 16,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.5,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 0.3541666666666667,
+            "recall": 0.918918918918919,
+            "truth_events": 37,
+            "detected_events": 96,
+            "truth_detected": 34,
+            "correct_detections": 34,
+            "duplicate_or_false_detections": 62,
+            "median_detection_delay_frames": 1.0,
+            "mean_detection_delay_frames": 1.1764705882352942,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 0.9473684210526315,
+            "recall": 0.972972972972973,
+            "truth_events": 37,
+            "detected_events": 38,
+            "truth_detected": 36,
+            "correct_detections": 36,
+            "duplicate_or_false_detections": 2,
+            "median_detection_delay_frames": 0.0,
+            "mean_detection_delay_frames": 0.027777777777777776,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 37.41295920505828,
+          "model_predict_us_per_frame": 108.62355700844232
+        },
+        "combined": {
+          "thresholds": {
+            "0.5": {
+              "frame": {
+                "precision": 0.9166666666666666,
+                "recall": 0.28085106382978725,
+                "f1": 0.42996742671009774,
+                "tn": 3583,
+                "fp": 6,
+                "fn": 169,
+                "tp": 66,
+                "average_precision": 0.4853653483431467,
+                "roc_auc": 0.6528257145059075
+              },
+              "event": {
+                "precision": 0.875,
+                "recall": 0.8648648648648649,
+                "truth_events": 37,
+                "predicted_events": 48,
+                "truth_detected": 32,
+                "predicted_correct": 42,
+                "median_detection_delay_frames": 1.0,
+                "mean_detection_delay_frames": 1.75
+              }
+            },
+            "0.9": {
+              "frame": {
+                "precision": 0.9615384615384616,
+                "recall": 0.2127659574468085,
+                "f1": 0.34843205574912894,
+                "tn": 3587,
+                "fp": 2,
+                "fn": 185,
+                "tp": 50,
+                "average_precision": 0.4853653483431467,
+                "roc_auc": 0.6528257145059075
+              },
+              "event": {
+                "precision": 0.9473684210526315,
+                "recall": 0.7837837837837838,
+                "truth_events": 37,
+                "predicted_events": 38,
+                "truth_detected": 29,
+                "predicted_correct": 36,
+                "median_detection_delay_frames": 2.0,
+                "mean_detection_delay_frames": 1.9655172413793103
+              }
+            }
+          },
+          "production": {
+            "precision": 1.0,
+            "recall": 0.21621621621621623,
+            "truth_events": 37,
+            "detected_events": 8,
+            "truth_detected": 8,
+            "correct_detections": 8,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 2.5,
+            "mean_detection_delay_frames": 2.875,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 100
+            }
+          },
+          "production_no_cooldown": {
+            "precision": 1.0,
+            "recall": 0.2702702702702703,
+            "truth_events": 37,
+            "detected_events": 10,
+            "truth_detected": 10,
+            "correct_detections": 10,
+            "duplicate_or_false_detections": 0,
+            "median_detection_delay_frames": 3.5,
+            "mean_detection_delay_frames": 3.3,
+            "settings": {
+              "threshold": 0.9,
+              "consecutive": 2,
+              "cooldown_frames": 0
+            }
+          },
+          "state_machine": {
+            "precision": 0.8529411764705882,
+            "recall": 0.7837837837837838,
+            "truth_events": 37,
+            "detected_events": 34,
+            "truth_detected": 29,
+            "correct_detections": 29,
+            "duplicate_or_false_detections": 5,
+            "median_detection_delay_frames": 2.0,
+            "mean_detection_delay_frames": 1.9655172413793103,
+            "settings": {
+              "threshold": 0.9,
+              "enter_consecutive": 1,
+              "exit_consecutive": 3
+            }
+          },
+          "preprocess_us_per_frame": 37.26166187239321,
+          "model_predict_us_per_frame": 107.52446600417707
+        }
+      }
+    }
+  }
+}
