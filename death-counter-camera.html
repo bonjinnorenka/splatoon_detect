@@ -207,9 +207,15 @@
                 this.isDetecting = false;
                 this.detectionInterval = null;
                 this.lastDeathDetection = 0;
-                this.deathCooldown = 10000; // 10秒
-                this.deathDetectionBuffer = [];
-                this.deathDetectionThreshold = 2; // 3回連続で検知する必要がある
+                // Edge-triggered counting: fire once when positive evidence starts,
+                // then re-arm only after consecutive negative frames.  This avoids
+                // both duplicate counts inside one notification and the long dead
+                // time caused by the previous fixed 10-second cooldown.
+                this.deathDetectionPositiveRun = 0;
+                this.deathDetectionNegativeRun = 0;
+                this.deathDetectionActive = false;
+                this.deathDetectionEnterFrames = 1;
+                this.deathDetectionExitFrames = 3;
                 
                 this.deathDetector = new DeathDetectionModel();
                 
@@ -316,7 +322,9 @@
                     this.detectionInterval = null;
                 }
                 
-                this.deathDetectionBuffer = [];
+                this.deathDetectionPositiveRun = 0;
+                this.deathDetectionNegativeRun = 0;
+                this.deathDetectionActive = false;
                 this.debugLog('自動検出を停止しました');
             }
 
@@ -336,11 +344,9 @@
                     const deathImageData = ctx.getImageData(780, 245, 340, 250);
                     this.drawCropPreview(this.deathCropCanvas, deathImageData);
                     
-                    // Perform death detection (with cooldown)
-                    const now = Date.now();
-                    if (now - this.lastDeathDetection > this.deathCooldown) {
-                        await this.checkDeathDetection(deathImageData);
-                    }
+                    // Perform death detection every interval; the edge-triggered
+                    // state machine below suppresses duplicate counting without a cooldown.
+                    await this.checkDeathDetection(deathImageData);
                     
                 } catch (error) {
                     this.debugLog('検出エラー: ' + error.message);
@@ -363,27 +369,26 @@
                             imageData.height
                         );
                         
-                        // 信頼度が0.9以上かつ予測が1の場合のみバッファに追加
+                        // 信頼度が0.9以上かつ予測が1の場合のみpositive evidenceとする
                         const highConfidenceDetection = result.prediction === 1 && result.confidence >= 0.9;
-                        this.deathDetectionBuffer.push(highConfidenceDetection ? 1 : 0);
-                        
-                        // バッファサイズを制限
-                        if (this.deathDetectionBuffer.length > this.deathDetectionThreshold) {
-                            this.deathDetectionBuffer.shift();
-                        }
-                        
-                        // 3回連続で検知したかチェック
-                        if (this.deathDetectionBuffer.length === this.deathDetectionThreshold) {
-                            const allDetected = this.deathDetectionBuffer.every(detection => detection === 1);
-                            if (allDetected) {
+                        if (highConfidenceDetection) {
+                            this.deathDetectionPositiveRun++;
+                            this.deathDetectionNegativeRun = 0;
+                            if (!this.deathDetectionActive && this.deathDetectionPositiveRun >= this.deathDetectionEnterFrames) {
                                 this.deathDetected();
-                                this.deathDetectionBuffer = []; // バッファをクリア
+                                this.deathDetectionActive = true;
+                            }
+                        } else {
+                            this.deathDetectionNegativeRun++;
+                            this.deathDetectionPositiveRun = 0;
+                            if (this.deathDetectionActive && this.deathDetectionNegativeRun >= this.deathDetectionExitFrames) {
+                                this.deathDetectionActive = false;
                             }
                         }
                         
                         // 検知ログを表示
                         if (highConfidenceDetection) {
-                            this.debugLog(`デス検出: ${result.label} (信頼度: ${result.confidence.toFixed(2)}) [${this.deathDetectionBuffer.join(',')}]`);
+                            this.debugLog(`デス検出: ${result.label} (信頼度: ${result.confidence.toFixed(2)}) [state:${this.deathDetectionActive ? 'active' : 'idle'}]`);
                         }
                     }
                 } catch (error) {
