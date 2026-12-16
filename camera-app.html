@@ -193,6 +193,8 @@
                 this.debugInfo = document.getElementById('debugInfo');
                 this.startCropCanvas = document.getElementById('startCropCanvas');
                 this.deathCropCanvas = document.getElementById('deathCropCanvas');
+                this.startWorkCanvas = document.createElement('canvas');
+                this.deathWorkCanvas = document.createElement('canvas');
                 this.showNonDetectionLogsCheckbox = document.getElementById('showNonDetectionLogs');
                 
                 this.stream = null;
@@ -201,17 +203,24 @@
                 this.lastDeathDetection = 0;
                 this.lastStartDetection = 0;
                 this.deathCooldown = 10000; // 10秒
-                this.startCooldown = 120000; // 2分 (120秒)
-                this.startDetectionBuffer = []; // 開始検出のバッファ
-                this.startDetectionThreshold = 10; // 10回連続で検知する必要がある
+                this.startEnterConsecutive = 2; // 200ms連続の陽性で開始イベント化
+                this.startExitConsecutive = 3; // 300ms連続の陰性で次イベントへ復帰
+                this.startPositiveRun = 0;
+                this.startNegativeRun = 0;
+                this.startEventActive = false;
                 this.deathDetectionBuffer = []; // デス検出のバッファ
                 this.deathDetectionThreshold = 2; // 3回連続で検知する必要がある
                 this.showNonDetectionLogs = false; // 非検知ログの表示設定
                 
-                this.startDetectorType = new URLSearchParams(window.location.search).get('startDetector') || 'logistic';
-                this.startDetector = this.startDetectorType === 'hog-svm'
-                    ? new HOGSVMImagePredictor()
-                    : new LogisticImagePredictor();
+                this.startDetectorType = new URLSearchParams(window.location.search).get('startDetector') || 'shape-logistic';
+                if (this.startDetectorType === 'hog-svm') {
+                    this.startDetector = new HOGSVMImagePredictor();
+                } else if (this.startDetectorType === 'logistic') {
+                    this.startDetector = new LogisticImagePredictor();
+                } else {
+                    this.startDetectorType = 'shape-logistic';
+                    this.startDetector = new ShapeLogisticStartPredictor();
+                }
                 this.deathDetector = new DeathDetectionModel();
                 
                 this.deathCountValue = 0;
@@ -249,9 +258,12 @@
 
             async initModels() {
                 try {
-                    const startModelPath = this.startDetectorType === 'hog-svm'
-                        ? './start_detect/hog_svm_model.json'
-                        : './start_detect/logistic_model.json';
+                    const startModelPaths = {
+                        'hog-svm': './start_detect/hog_svm_model.json',
+                        'logistic': './start_detect/logistic_model.json',
+                        'shape-logistic': './start_detect/shape_logistic_model.json'
+                    };
+                    const startModelPath = startModelPaths[this.startDetectorType];
                     const startModelLoaded = await this.startDetector.loadModel(startModelPath);
                     if (startModelLoaded) {
                         this.debugLog(`開始検出モデル(${this.startDetectorType})が読み込まれました`);
@@ -303,39 +315,58 @@
                     this.detectionInterval = null;
                 }
                 
-                // バッファをクリア
-                this.startDetectionBuffer = [];
+                // 検出状態をクリア
+                this.startPositiveRun = 0;
+                this.startNegativeRun = 0;
+                this.startEventActive = false;
                 this.deathDetectionBuffer = [];
                 
                 this.debugLog('検出を停止しました');
             }
 
+            cropVideoRegion(workCanvas, x, y, width, height) {
+                if (!workCanvas.workCtx) {
+                    workCanvas.workCtx = workCanvas.getContext('2d', { willReadFrequently: true });
+                }
+                if (workCanvas.width !== width || workCanvas.height !== height) {
+                    workCanvas.width = width;
+                    workCanvas.height = height;
+                }
+                workCanvas.workCtx.drawImage(this.video, x, y, width, height, 0, 0, width, height);
+                return workCanvas.workCtx.getImageData(0, 0, width, height);
+            }
+
             async performDetection() {
                 try {
-                    const canvas = document.createElement('canvas');
-                    const ctx = canvas.getContext('2d');
+                    const videoWidth = this.video.videoWidth;
+                    const videoHeight = this.video.videoHeight;
+                    if (videoWidth === 0 || videoHeight === 0) return;
                     
-                    canvas.width = this.video.videoWidth;
-                    canvas.height = this.video.videoHeight;
-                    
-                    if (canvas.width === 0 || canvas.height === 0) return;
-                    
-                    ctx.drawImage(this.video, 0, 0);
-                    
-                    // Start detection crop (760, 260, 400x400)
-                    const startImageData = ctx.getImageData(760, 260, 400, 400);
+                    // ROIs are specified for 1920x1080 and scaled with the actual capture size.
+                    // Copy only the ROIs instead of the full 1920x1080 frame.
+                    const scaleX = videoWidth / 1920;
+                    const scaleY = videoHeight / 1080;
+
+                    // Start detection crop (760, 260, 400x400 at 1920x1080)
+                    const startX = Math.round(760 * scaleX);
+                    const startY = Math.round(260 * scaleY);
+                    const startWidth = Math.max(32, Math.round(400 * scaleX));
+                    const startHeight = Math.max(32, Math.round(400 * scaleY));
+                    const startImageData = this.cropVideoRegion(this.startWorkCanvas, startX, startY, startWidth, startHeight);
                     this.drawCropPreview(this.startCropCanvas, startImageData);
                     
-                    // Death detection crop (780, 245, 340x250)
-                    const deathImageData = ctx.getImageData(780, 245, 340, 250);
+                    // Death detection crop (780, 245, 340x250 at 1920x1080)
+                    const deathX = Math.round(780 * scaleX);
+                    const deathY = Math.round(245 * scaleY);
+                    const deathWidth = Math.max(32, Math.round(340 * scaleX));
+                    const deathHeight = Math.max(32, Math.round(250 * scaleY));
+                    const deathImageData = this.cropVideoRegion(this.deathWorkCanvas, deathX, deathY, deathWidth, deathHeight);
                     this.drawCropPreview(this.deathCropCanvas, deathImageData);
                     
                     const now = Date.now();
                     
-                    // Perform start detection (with cooldown)
-                    if (now - this.lastStartDetection > this.startCooldown) {
-                        await this.checkStartDetection(startImageData);
-                    }
+                    // Start detection uses an edge-triggered state machine rather than a long fixed cooldown.
+                    await this.checkStartDetection(startImageData);
                     
                     // Perform death detection (with cooldown)
                     if (now - this.lastDeathDetection > this.deathCooldown) {
@@ -362,25 +393,25 @@
                         
                         const confidenceThreshold = this.startDetector.recommendedProbabilityThreshold || 0.9;
                         const highConfidenceDetection = result.prediction === 1 && result.probability >= confidenceThreshold;
-                        this.startDetectionBuffer.push(highConfidenceDetection ? 1 : 0);
-                        
-                        // バッファサイズを制限
-                        if (this.startDetectionBuffer.length > this.startDetectionThreshold) {
-                            this.startDetectionBuffer.shift();
+
+                        if (highConfidenceDetection) {
+                            this.startPositiveRun++;
+                            this.startNegativeRun = 0;
+                        } else {
+                            this.startNegativeRun++;
+                            this.startPositiveRun = 0;
                         }
-                        
-                        // 10回連続で検知したかチェック
-                        if (this.startDetectionBuffer.length === this.startDetectionThreshold) {
-                            const allDetected = this.startDetectionBuffer.every(detection => detection === 1);
-                            if (allDetected) {
-                                this.startDetected();
-                                this.startDetectionBuffer = []; // バッファをクリア
-                            }
+
+                        if (!this.startEventActive && this.startPositiveRun >= this.startEnterConsecutive) {
+                            this.startDetected();
+                            this.startEventActive = true;
+                        } else if (this.startEventActive && this.startNegativeRun >= this.startExitConsecutive) {
+                            this.startEventActive = false;
                         }
-                        
+
                         // 検知時または設定により非検知ログも表示
                         if (highConfidenceDetection || this.showNonDetectionLogs) {
-                            this.debugLog(`開始検出: ${result.class} (確率: ${result.probability.toFixed(2)}) [${this.startDetectionBuffer.join(',')}]`);
+                            this.debugLog(`開始検出: ${result.class} (確率: ${result.probability.toFixed(2)}) state=${this.startEventActive ? 'active' : 'idle'} runs=${this.startPositiveRun}/${this.startNegativeRun}`);
                         }
                     }
                 } catch (error) {
@@ -545,6 +576,7 @@
     <!-- Include the detection models -->
     <script src="./start_detect/logistic_regression_predictor_browser.js"></script>
     <script src="./start_detect/hog_svm_predictor_browser.js"></script>
+    <script src="./start_detect/shape_logistic_predictor_browser.js"></script>
     <script src="./death_detect/death_detection.js"></script>
 </body>
 </html>
