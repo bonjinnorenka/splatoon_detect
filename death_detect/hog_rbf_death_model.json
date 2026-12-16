@@ -1,0 +1,52 @@
+{
+  "model_type": "death_hog_rbf_svm",
+  "feature_type": "opencv_hog",
+  "image_size": 64,
+  "hog_config": {
+    "win_size": [
+      64,
+      64
+    ],
+    "block_size": [
+      16,
+      16
+    ],
+    "block_stride": [
+      8,
+      8
+    ],
+    "cell_size": [
+      8,
+      8
+    ],
+    "nbins": 9,
+    "gamma_correction": true,
+    "win_sigma": 4.0,
+    "l2hys_threshold": 0.2
+  },
+  "feature_count": 1764,
+  "support_vector_count": 349,
+  "gamma": 0.0005668934257624198,
+  "intercept": -1.4550185971198344,
+  "threshold": 0.3281315934686217,
+  "event_trigger": {
+    "type": "edge_triggered_state_machine",
+    "enter_consecutive": 1,
+    "exit_consecutive": 3
+  },
+  "binary_file": "hog_rbf_death_model.bin",
+  "binary_format": {
+    "dtype": "float32-le",
+    "order": [
+      "support_vectors",
+      "dual_coefficients",
+      "scaler_means",
+      "scaler_stds"
+    ],
+    "support_vectors_shape": [
+      349,
+      1764
+    ]
+  },
+  "training": "balanced positive/negative sample plus one random stress variant per selected sample"
+}

@@ -217,7 +217,10 @@
                 this.deathDetectionEnterFrames = 1;
                 this.deathDetectionExitFrames = 3;
                 
-                this.deathDetector = new DeathDetectionModel();
+                const params = new URLSearchParams(window.location.search);
+                this.deathDetectorType = params.get('deathDetector') || 'hog-rbf';
+                this.deathDetector = this.deathDetectorType === 'logistic' ? new DeathDetectionModel() : new HogRbfDeathPredictor();
+                if (this.deathDetectorType !== 'logistic') this.deathDetectorType = 'hog-rbf';
                 
                 this.today = new Date().toDateString();
                 this.storageKey = `death-count-${this.today}`;
@@ -280,8 +283,12 @@
 
             async initModels() {
                 try {
-                    await this.deathDetector.loadModel('./death_detect/death_detection_model.json');
-                    this.debugLog('デス検出モデルが読み込まれました');
+                    const modelPaths = {
+                        'hog-rbf': './death_detect/hog_rbf_death_model.json',
+                        'logistic': './death_detect/death_detection_model.json'
+                    };
+                    await this.deathDetector.loadModel(modelPaths[this.deathDetectorType]);
+                    this.debugLog(`デス検出モデル(${this.deathDetectorType})が読み込まれました`);
                 } catch (error) {
                     this.debugLog('モデルの読み込みに失敗: ' + error.message);
                 }
@@ -363,14 +370,12 @@
             async checkDeathDetection(imageData) {
                 try {
                     if (this.deathDetector.isLoaded) {
-                        const result = this.deathDetector.predict(
-                            imageData.data,
-                            imageData.width,
-                            imageData.height
-                        );
-                        
-                        // 信頼度が0.9以上かつ予測が1の場合のみpositive evidenceとする
-                        const highConfidenceDetection = result.prediction === 1 && result.confidence >= 0.9;
+                        const result = this.deathDetectorType === 'hog-rbf'
+                            ? this.deathDetector.predict(imageData)
+                            : this.deathDetector.predict(imageData.data, imageData.width, imageData.height);
+                        const highConfidenceDetection = this.deathDetectorType === 'hog-rbf'
+                            ? result.prediction === 1
+                            : result.prediction === 1 && result.confidence >= 0.9;
                         if (highConfidenceDetection) {
                             this.deathDetectionPositiveRun++;
                             this.deathDetectionNegativeRun = 0;
@@ -388,7 +393,8 @@
                         
                         // 検知ログを表示
                         if (highConfidenceDetection) {
-                            this.debugLog(`デス検出: ${result.label} (信頼度: ${result.confidence.toFixed(2)}) [state:${this.deathDetectionActive ? 'active' : 'idle'}]`);
+                            const detail = result.score !== undefined ? `score: ${result.score.toFixed(2)}` : `信頼度: ${result.confidence.toFixed(2)}`;
+                            this.debugLog(`デス検出: ${result.label} (${detail}) [state:${this.deathDetectionActive ? 'active' : 'idle'}]`);
                         }
                     }
                 } catch (error) {
@@ -501,5 +507,6 @@
     
     <!-- Include the death detection model -->
     <script src="./death_detect/death_detection.js"></script>
+    <script src="./death_detect/hog_rbf_death_predictor_browser.js"></script>
 </body>
 </html>
