@@ -264,7 +264,7 @@
                 this.weaponCaptureFrames = 5;
                 this.timerOcr = this.weaponTriggerType === 'hud' && this.weaponRecognizer ? new TimerOCRBrowser() : null;
                 this.weaponCapture = null;
-                this.weaponCaptureBusy = false;
+                this.weaponCaptureGeneration = 0;
                 this.weaponResults = null;
                 
                 this.deathCountValue = 0;
@@ -387,8 +387,12 @@
                 this.deathPositiveRun = 0;
                 this.deathNegativeRun = 0;
                 this.deathEventActive = false;
+                const hadWeaponCapture = Boolean(this.weaponCapture);
+                this.weaponCaptureGeneration++;
                 this.weaponCapture = null;
-                this.weaponCaptureBusy = false;
+                if (hadWeaponCapture) {
+                    this.weaponStatus.textContent = '武器認識を中断しました';
+                }
                 
                 this.debugLog('検出を停止しました');
             }
@@ -438,7 +442,7 @@
                     await this.checkStartDetection(startImageData);
                     
                     await this.checkDeathDetection(deathImageData);
-                    await this.updateWeaponCapture(now);
+                    this.updateWeaponCapture(now);
                     
                 } catch (error) {
                     this.debugLog('検出エラー: ' + error.message);
@@ -525,8 +529,11 @@
                 this.weaponResults = null;
                 this.renderWeaponResults(null);
                 const now = Date.now();
+                const generation = ++this.weaponCaptureGeneration;
                 if (this.weaponTriggerType === 'hud' && this.timerOcr && this.timerOcr.isLoaded) {
                     this.weaponCapture = {
+                        generation,
+                        inflight: false,
                         phase: 'scanning',
                         startTime: now,
                         validSince: null,
@@ -537,6 +544,8 @@
                     this.debugLog('開始HUD検出による武器認識を開始しました');
                 } else {
                     this.weaponCapture = {
+                        generation,
+                        inflight: false,
                         phase: 'capturing',
                         startTime: now,
                         captureBaseTime: now + this.weaponCaptureDelayMs,
@@ -587,42 +596,45 @@
             }
 
             async updateWeaponCapture(now) {
-                if (!this.weaponCapture || this.weaponCaptureBusy) return;
-                if (this.weaponCapture.phase === 'scanning') {
+                const capture = this.weaponCapture;
+                if (!capture || capture.inflight) return;
+                if (capture.phase === 'scanning') {
                     try {
-                        if (now - this.weaponCapture.startTime > this.weaponHudTimeoutMs) {
-                            this.weaponCapture = null;
+                        if (now - capture.startTime > this.weaponHudTimeoutMs) {
+                            if (this.weaponCapture === capture) this.weaponCapture = null;
                             this.weaponStatus.textContent = '開始HUDを検出できませんでした';
                             this.debugLog('開始HUD検出がタイムアウトしました。weaponTrigger=delay で固定delayへ切り戻せます');
                             return;
                         }
                         const evidence = this.openingHudEvidence();
+                        if (this.weaponCapture !== capture) return;
                         if (evidence.valid) {
-                            if (!this.weaponCapture.validSince) this.weaponCapture.validSince = now;
-                            if (now - this.weaponCapture.validSince >= 150) {
-                                if (!this.weaponCapture.settleAt) this.weaponCapture.settleAt = now + 300;
-                                if (now >= this.weaponCapture.settleAt) {
-                                    this.weaponCapture.phase = 'capturing';
-                                    this.weaponCapture.captureBaseTime = now;
-                                    this.weaponCapture.nextTime = now;
-                                    this.weaponCapture.samples = [];
+                            if (!capture.validSince) capture.validSince = now;
+                            if (now - capture.validSince >= 150) {
+                                if (!capture.settleAt) capture.settleAt = now + 300;
+                                if (now >= capture.settleAt) {
+                                    capture.phase = 'capturing';
+                                    capture.captureBaseTime = now;
+                                    capture.nextTime = now;
+                                    capture.samples = [];
                                     this.weaponStatus.textContent = '開始HUDを検出。武器認識を開始します';
                                     this.debugLog(`開始HUD検出: ${evidence.reading.text} confidence=${evidence.reading.confidence.toFixed(2)} lamp=${evidence.lampScores.map(x => x.toFixed(2)).join('/')}`);
                                 }
                             }
                         } else {
-                            this.weaponCapture.validSince = null;
-                            this.weaponCapture.settleAt = null;
+                            capture.validSince = null;
+                            capture.settleAt = null;
                         }
                     } catch (error) {
                         this.debugLog('開始HUD検出エラー: ' + error.message);
                     }
                     return;
                 }
-                if (now < this.weaponCapture.nextTime) return;
-                this.weaponCaptureBusy = true;
+                if (now < capture.nextTime) return;
+                capture.inflight = true;
+                const isCurrentCapture = () => this.weaponCapture === capture && capture.generation === this.weaponCaptureGeneration;
                 try {
-                    const sampleIndex = this.weaponCapture.samples.length;
+                    const sampleIndex = capture.samples.length;
                     const videoWidth = this.video.videoWidth;
                     const videoHeight = this.video.videoHeight;
                     const crops = [];
@@ -634,21 +646,34 @@
                     }
                     const qualities = crops.map(crop => this.weaponRecognizer.quality(crop));
                     const predictions = await this.weaponRecognizer.predictBatch(crops);
-                    this.weaponCapture.samples.push({ index: sampleIndex, qualities, predictions });
-                    this.weaponStatus.textContent = `武器認識中 ${this.weaponCapture.samples.length}/${this.weaponCaptureFrames}`;
-                    this.weaponCapture.nextTime = this.weaponCapture.captureBaseTime + this.weaponCapture.samples.length * this.weaponCaptureIntervalMs;
-                    if (this.weaponCapture.samples.length >= this.weaponCaptureFrames) {
-                        this.weaponResults = this.weaponRecognizer.aggregate(this.weaponCapture.samples, 8);
+                    if (!isCurrentCapture()) {
+                        this.debugLog('古い武器推論結果を破棄しました');
+                        return;
+                    }
+                    capture.samples.push({ index: sampleIndex, qualities, predictions });
+                    this.weaponStatus.textContent = `武器認識中 ${capture.samples.length}/${this.weaponCaptureFrames}`;
+                    capture.nextTime = capture.captureBaseTime + capture.samples.length * this.weaponCaptureIntervalMs;
+                    if (capture.samples.length >= this.weaponCaptureFrames) {
+                        const results = this.weaponRecognizer.aggregate(capture.samples, 8);
+                        if (!isCurrentCapture()) {
+                            this.debugLog('古い武器集約結果を破棄しました');
+                            return;
+                        }
+                        this.weaponResults = results;
                         this.weaponCapture = null;
                         this.weaponStatus.textContent = '武器認識完了（次の試合開始まで保持）';
-                        this.renderWeaponResults(this.weaponResults);
-                        this.debugLog(`武器認識完了: ${this.weaponResults.map(r => r.top.weapon).join(' / ')}`);
+                        this.renderWeaponResults(results);
+                        this.debugLog(`武器認識完了: ${results.map(r => r.top.weapon).join(' / ')}`);
                     }
                 } catch (error) {
-                    this.debugLog('武器認識エラー: ' + error.message);
-                    this.weaponCapture = null;
+                    if (isCurrentCapture()) {
+                        this.debugLog('武器認識エラー: ' + error.message);
+                        this.weaponCapture = null;
+                    } else {
+                        this.debugLog('古い武器推論エラーを破棄しました');
+                    }
                 } finally {
-                    this.weaponCaptureBusy = false;
+                    capture.inflight = false;
                 }
             }
 
