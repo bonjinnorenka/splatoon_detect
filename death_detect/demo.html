@@ -67,8 +67,10 @@
     </div>
 
     <script src="death_detection.js"></script>
+    <script src="hog_rbf_death_predictor_browser.js"></script>
     <script>
-        const model = new DeathDetectionModel();
+        const detectorType = new URLSearchParams(window.location.search).get('deathDetector') || 'hog-rbf';
+        const model = detectorType === 'logistic' ? new DeathDetectionModel() : new HogRbfDeathPredictor();
         const loadModelBtn = document.getElementById('loadModelBtn');
         const fileInput = document.getElementById('fileInput');
         const predictBtn = document.getElementById('predictBtn');
@@ -80,8 +82,8 @@
             try {
                 loadModelBtn.disabled = true;
                 modelStatus.textContent = 'モデルを読み込み中...';
-                await model.loadModel();
-                modelStatus.textContent = 'モデルが読み込まれました';
+                await model.loadModel(detectorType === 'logistic' ? 'death_detection_model.json' : 'hog_rbf_death_model.json');
+                modelStatus.textContent = `モデル(${detectorType})が読み込まれました`;
                 fileInput.disabled = false;
                 loadModelBtn.textContent = 'モデル読み込み完了';
             } catch (error) {
@@ -117,8 +119,8 @@
                     <div class="result ${resultClass}">
                         <h3>予測結果</h3>
                         <p><strong>予測:</strong> ${result.label}</p>
-                        <p><strong>確率:</strong> ${(result.probability * 100).toFixed(2)}%</p>
-                        <p><strong>信頼度:</strong> ${(result.confidence * 100).toFixed(2)}%</p>
+                        ${result.probability !== undefined ? `<p><strong>確率:</strong> ${(result.probability * 100).toFixed(2)}%</p>` : ''}
+                        ${result.score !== undefined ? `<p><strong>スコア:</strong> ${result.score.toFixed(3)}</p>` : `<p><strong>信頼度:</strong> ${(result.confidence * 100).toFixed(2)}%</p>`}
                     </div>
                 `;
                 
