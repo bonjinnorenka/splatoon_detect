@@ -1,0 +1,35 @@
+{
+  "note": "Node.js approximation of browser CPU cost; HOG row excludes the canvas resize needed for a 400x400 ROI.",
+  "results": [
+    {
+      "label": "normalized_shape_400x400_to_32_inclusive",
+      "iterations": 1000,
+      "runs_microseconds_per_frame": [
+        58.226211000000006,
+        45.173944999999996,
+        45.092613
+      ],
+      "microseconds_per_frame": 45.092613
+    },
+    {
+      "label": "binary_shape_400x400_to_32_inclusive",
+      "iterations": 1000,
+      "runs_microseconds_per_frame": [
+        47.081802,
+        41.246101,
+        40.896248
+      ],
+      "microseconds_per_frame": 40.896248
+    },
+    {
+      "label": "hog_64x64_feature_only_excludes_resize",
+      "iterations": 500,
+      "runs_microseconds_per_frame": [
+        342.195418,
+        400.99993199999994,
+        358.09574599999996
+      ],
+      "microseconds_per_frame": 342.195418
+    }
+  ]
+}
