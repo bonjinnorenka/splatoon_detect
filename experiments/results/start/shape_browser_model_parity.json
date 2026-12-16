@@ -1,0 +1,10 @@
+{
+  "threshold": 0.35,
+  "feature_type": "normalized",
+  "samples": 339,
+  "positive_samples": 139,
+  "max_abs_probability_diff": 4.0558557780327135e-05,
+  "mean_abs_probability_diff": 2.537388918492382e-07,
+  "threshold_decision_flips": 0,
+  "positive_decision_flips": 0
+}
