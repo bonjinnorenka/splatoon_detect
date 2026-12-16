@@ -1,4 +1,4 @@
-opencv-python>=4.5.0
+opencv-python>=4.5.0,<5
 numpy>=1.21.0
 scikit-image>=0.18.0
 scikit-learn>=1.0.0

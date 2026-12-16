@@ -207,11 +207,20 @@
                 this.isDetecting = false;
                 this.detectionInterval = null;
                 this.lastDeathDetection = 0;
-                this.deathCooldown = 10000; // 10秒
-                this.deathDetectionBuffer = [];
-                this.deathDetectionThreshold = 2; // 3回連続で検知する必要がある
+                // Edge-triggered counting: fire once when positive evidence starts,
+                // then re-arm only after consecutive negative frames.  This avoids
+                // both duplicate counts inside one notification and the long dead
+                // time caused by the previous fixed 10-second cooldown.
+                this.deathDetectionPositiveRun = 0;
+                this.deathDetectionNegativeRun = 0;
+                this.deathDetectionActive = false;
+                this.deathDetectionEnterFrames = 1;
+                this.deathDetectionExitFrames = 3;
                 
-                this.deathDetector = new DeathDetectionModel();
+                const params = new URLSearchParams(window.location.search);
+                this.deathDetectorType = params.get('deathDetector') || 'hog-rbf';
+                this.deathDetector = this.deathDetectorType === 'logistic' ? new DeathDetectionModel() : new HogRbfDeathPredictor();
+                if (this.deathDetectorType !== 'logistic') this.deathDetectorType = 'hog-rbf';
                 
                 this.today = new Date().toDateString();
                 this.storageKey = `death-count-${this.today}`;
@@ -274,8 +283,12 @@
 
             async initModels() {
                 try {
-                    await this.deathDetector.loadModel('./death_detect/death_detection_model.json');
-                    this.debugLog('デス検出モデルが読み込まれました');
+                    const modelPaths = {
+                        'hog-rbf': './death_detect/hog_rbf_death_model.json',
+                        'logistic': './death_detect/death_detection_model.json'
+                    };
+                    await this.deathDetector.loadModel(modelPaths[this.deathDetectorType]);
+                    this.debugLog(`デス検出モデル(${this.deathDetectorType})が読み込まれました`);
                 } catch (error) {
                     this.debugLog('モデルの読み込みに失敗: ' + error.message);
                 }
@@ -316,7 +329,9 @@
                     this.detectionInterval = null;
                 }
                 
-                this.deathDetectionBuffer = [];
+                this.deathDetectionPositiveRun = 0;
+                this.deathDetectionNegativeRun = 0;
+                this.deathDetectionActive = false;
                 this.debugLog('自動検出を停止しました');
             }
 
@@ -336,11 +351,9 @@
                     const deathImageData = ctx.getImageData(780, 245, 340, 250);
                     this.drawCropPreview(this.deathCropCanvas, deathImageData);
                     
-                    // Perform death detection (with cooldown)
-                    const now = Date.now();
-                    if (now - this.lastDeathDetection > this.deathCooldown) {
-                        await this.checkDeathDetection(deathImageData);
-                    }
+                    // Perform death detection every interval; the edge-triggered
+                    // state machine below suppresses duplicate counting without a cooldown.
+                    await this.checkDeathDetection(deathImageData);
                     
                 } catch (error) {
                     this.debugLog('検出エラー: ' + error.message);
@@ -357,33 +370,31 @@
             async checkDeathDetection(imageData) {
                 try {
                     if (this.deathDetector.isLoaded) {
-                        const result = this.deathDetector.predict(
-                            imageData.data,
-                            imageData.width,
-                            imageData.height
-                        );
-                        
-                        // 信頼度が0.9以上かつ予測が1の場合のみバッファに追加
-                        const highConfidenceDetection = result.prediction === 1 && result.confidence >= 0.9;
-                        this.deathDetectionBuffer.push(highConfidenceDetection ? 1 : 0);
-                        
-                        // バッファサイズを制限
-                        if (this.deathDetectionBuffer.length > this.deathDetectionThreshold) {
-                            this.deathDetectionBuffer.shift();
-                        }
-                        
-                        // 3回連続で検知したかチェック
-                        if (this.deathDetectionBuffer.length === this.deathDetectionThreshold) {
-                            const allDetected = this.deathDetectionBuffer.every(detection => detection === 1);
-                            if (allDetected) {
+                        const result = this.deathDetectorType === 'hog-rbf'
+                            ? this.deathDetector.predict(imageData)
+                            : this.deathDetector.predict(imageData.data, imageData.width, imageData.height);
+                        const highConfidenceDetection = this.deathDetectorType === 'hog-rbf'
+                            ? result.prediction === 1
+                            : result.prediction === 1 && result.confidence >= 0.9;
+                        if (highConfidenceDetection) {
+                            this.deathDetectionPositiveRun++;
+                            this.deathDetectionNegativeRun = 0;
+                            if (!this.deathDetectionActive && this.deathDetectionPositiveRun >= this.deathDetectionEnterFrames) {
                                 this.deathDetected();
-                                this.deathDetectionBuffer = []; // バッファをクリア
+                                this.deathDetectionActive = true;
+                            }
+                        } else {
+                            this.deathDetectionNegativeRun++;
+                            this.deathDetectionPositiveRun = 0;
+                            if (this.deathDetectionActive && this.deathDetectionNegativeRun >= this.deathDetectionExitFrames) {
+                                this.deathDetectionActive = false;
                             }
                         }
                         
                         // 検知ログを表示
                         if (highConfidenceDetection) {
-                            this.debugLog(`デス検出: ${result.label} (信頼度: ${result.confidence.toFixed(2)}) [${this.deathDetectionBuffer.join(',')}]`);
+                            const detail = result.score !== undefined ? `score: ${result.score.toFixed(2)}` : `信頼度: ${result.confidence.toFixed(2)}`;
+                            this.debugLog(`デス検出: ${result.label} (${detail}) [state:${this.deathDetectionActive ? 'active' : 'idle'}]`);
                         }
                     }
                 } catch (error) {
@@ -496,5 +507,6 @@
     
     <!-- Include the death detection model -->
     <script src="./death_detect/death_detection.js"></script>
+    <script src="./death_detect/hog_rbf_death_predictor_browser.js"></script>
 </body>
 </html>

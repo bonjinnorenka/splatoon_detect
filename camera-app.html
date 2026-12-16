@@ -127,6 +127,22 @@
             font-weight: bold;
             margin-bottom: 5px;
         }
+        .weapon-results {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .weapon-results table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .weapon-results th, .weapon-results td {
+            padding: 5px 7px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
     </style>
 </head>
 <body>
@@ -163,6 +179,15 @@
             </div>
         </div>
 
+        <div class="weapon-results">
+            <h3>武器認識結果</h3>
+            <div id="weaponStatus">次の試合開始を待機中</div>
+            <table>
+                <thead><tr><th>slot</th><th>weapon</th><th>probability</th></tr></thead>
+                <tbody id="weaponResultsBody"><tr><td colspan="3">未認識</td></tr></tbody>
+            </table>
+        </div>
+
         <div class="crop-preview">
             <div>
                 <div class="crop-label">Start Detection Area</div>
@@ -195,6 +220,9 @@
                 this.deathCropCanvas = document.getElementById('deathCropCanvas');
                 this.startWorkCanvas = document.createElement('canvas');
                 this.deathWorkCanvas = document.createElement('canvas');
+                this.weaponWorkCanvas = document.createElement('canvas');
+                this.weaponStatus = document.getElementById('weaponStatus');
+                this.weaponResultsBody = document.getElementById('weaponResultsBody');
                 this.showNonDetectionLogsCheckbox = document.getElementById('showNonDetectionLogs');
                 
                 this.stream = null;
@@ -202,14 +230,16 @@
                 this.detectionInterval = null;
                 this.lastDeathDetection = 0;
                 this.lastStartDetection = 0;
-                this.deathCooldown = 10000; // 10秒
                 this.startEnterConsecutive = 2; // 200ms連続の陽性で開始イベント化
                 this.startExitConsecutive = 3; // 300ms連続の陰性で次イベントへ復帰
                 this.startPositiveRun = 0;
                 this.startNegativeRun = 0;
                 this.startEventActive = false;
-                this.deathDetectionBuffer = []; // デス検出のバッファ
-                this.deathDetectionThreshold = 2; // 3回連続で検知する必要がある
+                this.deathPositiveRun = 0;
+                this.deathNegativeRun = 0;
+                this.deathEventActive = false;
+                this.deathEnterFrames = 1;
+                this.deathExitFrames = 3;
                 this.showNonDetectionLogs = false; // 非検知ログの表示設定
                 
                 this.startDetectorType = new URLSearchParams(window.location.search).get('startDetector') || 'shape-logistic';
@@ -221,7 +251,21 @@
                     this.startDetectorType = 'shape-logistic';
                     this.startDetector = new ShapeLogisticStartPredictor();
                 }
-                this.deathDetector = new DeathDetectionModel();
+                const params = new URLSearchParams(window.location.search);
+                this.deathDetectorType = params.get('deathDetector') || 'hog-rbf';
+                this.deathDetector = this.deathDetectorType === 'logistic' ? new DeathDetectionModel() : new HogRbfDeathPredictor();
+                if (this.deathDetectorType !== 'logistic') this.deathDetectorType = 'hog-rbf';
+                this.weaponDetectorType = params.get('weaponDetector') || 'cnn';
+                this.weaponRecognizer = this.weaponDetectorType === 'off' ? null : new WeaponBrowserRecognizer();
+                this.weaponTriggerType = params.get('weaponTrigger') || 'hud';
+                this.weaponCaptureDelayMs = Number(params.get('weaponDelay') || 13400);
+                this.weaponHudTimeoutMs = Number(params.get('weaponHudTimeout') || 25000);
+                this.weaponCaptureIntervalMs = 1000;
+                this.weaponCaptureFrames = 5;
+                this.timerOcr = this.weaponTriggerType === 'hud' && this.weaponRecognizer ? new TimerOCRBrowser() : null;
+                this.weaponCapture = null;
+                this.weaponCaptureGeneration = 0;
+                this.weaponResults = null;
                 
                 this.deathCountValue = 0;
                 this.todayDeathCountValue = this.loadTodayDeathCount();
@@ -237,7 +281,7 @@
                     this.bindEvents();
                     this.todayDeathCount.textContent = this.todayDeathCountValue;
                     this.todayMatchCount.textContent = this.todayMatchCountValue;
-                    this.updateStatus('カメラとモデルが準備完了', 'idle');
+                    this.updateStatus(this.weaponRecognizer ? 'カメラとモデルが準備完了' : 'カメラとモデルが準備完了（武器認識なし）', 'idle');
                 } catch (error) {
                     this.updateStatus('初期化エラー: ' + error.message, 'error');
                     this.debugLog('初期化エラー: ' + error.message);
@@ -271,8 +315,29 @@
                         this.debugLog(`開始検出モデル(${this.startDetectorType})の読み込みに失敗しました`);
                     }
                     
-                    await this.deathDetector.loadModel('./death_detect/death_detection_model.json');
-                    this.debugLog('デス検出モデルが読み込まれました');
+                    const deathModelPaths = {
+                        'hog-rbf': './death_detect/hog_rbf_death_model.json',
+                        'logistic': './death_detect/death_detection_model.json'
+                    };
+                    await this.deathDetector.loadModel(deathModelPaths[this.deathDetectorType]);
+                    this.debugLog(`デス検出モデル(${this.deathDetectorType})が読み込まれました`);
+                    if (this.weaponRecognizer) {
+                        try {
+                            await this.weaponRecognizer.load();
+                            this.debugLog('武器認識モデル(cnn)が読み込まれました');
+                            if (this.timerOcr) {
+                                await this.timerOcr.loadTemplates();
+                                this.debugLog('開始HUDタイマーOCRが読み込まれました');
+                            }
+                        } catch (weaponError) {
+                            this.weaponRecognizer = null;
+                            this.weaponStatus.textContent = '武器認識モデルの読み込みに失敗しました';
+                            this.debugLog('武器認識モデルの読み込みに失敗: ' + weaponError.message);
+                        }
+                    } else {
+                        this.weaponStatus.textContent = '武器認識は無効です';
+                        this.debugLog('武器認識は無効です');
+                    }
                 } catch (error) {
                     this.debugLog('モデルの読み込みに失敗: ' + error.message);
                 }
@@ -319,7 +384,15 @@
                 this.startPositiveRun = 0;
                 this.startNegativeRun = 0;
                 this.startEventActive = false;
-                this.deathDetectionBuffer = [];
+                this.deathPositiveRun = 0;
+                this.deathNegativeRun = 0;
+                this.deathEventActive = false;
+                const hadWeaponCapture = Boolean(this.weaponCapture);
+                this.weaponCaptureGeneration++;
+                this.weaponCapture = null;
+                if (hadWeaponCapture) {
+                    this.weaponStatus.textContent = '武器認識を中断しました';
+                }
                 
                 this.debugLog('検出を停止しました');
             }
@@ -368,10 +441,8 @@
                     // Start detection uses an edge-triggered state machine rather than a long fixed cooldown.
                     await this.checkStartDetection(startImageData);
                     
-                    // Perform death detection (with cooldown)
-                    if (now - this.lastDeathDetection > this.deathCooldown) {
-                        await this.checkDeathDetection(deathImageData);
-                    }
+                    await this.checkDeathDetection(deathImageData);
+                    this.updateWeaponCapture(now);
                     
                 } catch (error) {
                     this.debugLog('検出エラー: ' + error.message);
@@ -421,39 +492,200 @@
 
             async checkDeathDetection(imageData) {
                 try {
-                    if (this.deathDetector.isLoaded) {
-                        const result = this.deathDetector.predict(
-                            imageData.data,
-                            imageData.width,
-                            imageData.height
-                        );
-                        
-                        // 信頼度が0.9以上かつ予測が1の場合のみバッファに追加
-                        const highConfidenceDetection = result.prediction === 1 && result.confidence >= 0.9;
-                        this.deathDetectionBuffer.push(highConfidenceDetection ? 1 : 0);
-                        
-                        // バッファサイズを制限
-                        if (this.deathDetectionBuffer.length > this.deathDetectionThreshold) {
-                            this.deathDetectionBuffer.shift();
-                        }
-                        
-                        // 3回連続で検知したかチェック
-                        if (this.deathDetectionBuffer.length === this.deathDetectionThreshold) {
-                            const allDetected = this.deathDetectionBuffer.every(detection => detection === 1);
-                            if (allDetected) {
-                                this.deathDetected();
-                                this.deathDetectionBuffer = []; // バッファをクリア
-                            }
-                        }
-                        
-                        // 検知時または設定により非検知ログも表示
-                        if (highConfidenceDetection || this.showNonDetectionLogs) {
-                            this.debugLog(`デス検出: ${result.label} (信頼度: ${result.confidence.toFixed(2)}) [${this.deathDetectionBuffer.join(',')}]`);
-                        }
+                    if (!this.deathDetector.isLoaded) return;
+                    const result = this.deathDetectorType === 'hog-rbf'
+                        ? this.deathDetector.predict(imageData)
+                        : this.deathDetector.predict(imageData.data, imageData.width, imageData.height);
+                    const positive = this.deathDetectorType === 'hog-rbf'
+                        ? result.prediction === 1
+                        : result.prediction === 1 && result.confidence >= 0.9;
+
+                    if (positive) {
+                        this.deathPositiveRun++;
+                        this.deathNegativeRun = 0;
+                    } else {
+                        this.deathNegativeRun++;
+                        this.deathPositiveRun = 0;
+                    }
+
+                    if (!this.deathEventActive && this.deathPositiveRun >= this.deathEnterFrames) {
+                        this.deathDetected();
+                        this.deathEventActive = true;
+                    } else if (this.deathEventActive && this.deathNegativeRun >= this.deathExitFrames) {
+                        this.deathEventActive = false;
+                    }
+
+                    if (positive || this.showNonDetectionLogs) {
+                        const detail = result.score !== undefined ? `score: ${result.score.toFixed(2)}` : `信頼度: ${result.confidence.toFixed(2)}`;
+                        this.debugLog(`デス検出: ${result.label} (${detail}) state=${this.deathEventActive ? 'active' : 'idle'} runs=${this.deathPositiveRun}/${this.deathNegativeRun}`);
                     }
                 } catch (error) {
                     this.debugLog('デス検出エラー: ' + error.message);
                 }
+            }
+
+            beginWeaponCapture() {
+                if (!this.weaponRecognizer || !this.weaponRecognizer.isLoaded) return;
+                this.weaponResults = null;
+                this.renderWeaponResults(null);
+                const now = Date.now();
+                const generation = ++this.weaponCaptureGeneration;
+                if (this.weaponTriggerType === 'hud' && this.timerOcr && this.timerOcr.isLoaded) {
+                    this.weaponCapture = {
+                        generation,
+                        inflight: false,
+                        phase: 'scanning',
+                        startTime: now,
+                        validSince: null,
+                        settleAt: null,
+                        samples: [],
+                    };
+                    this.weaponStatus.textContent = '開始HUD表示を検出中';
+                    this.debugLog('開始HUD検出による武器認識を開始しました');
+                } else {
+                    this.weaponCapture = {
+                        generation,
+                        inflight: false,
+                        phase: 'capturing',
+                        startTime: now,
+                        captureBaseTime: now + this.weaponCaptureDelayMs,
+                        nextTime: now + this.weaponCaptureDelayMs,
+                        samples: [],
+                    };
+                    this.weaponStatus.textContent = `武器認識待機中（約${Math.round(this.weaponCaptureDelayMs / 1000)}秒後に開始）`;
+                    this.debugLog('固定delayによる武器認識スケジュールを開始しました');
+                }
+            }
+
+            colorEvidence(imageData) {
+                let colored = 0;
+                const total = imageData.width * imageData.height;
+                for (let i = 0; i < imageData.data.length; i += 4) {
+                    const r = imageData.data[i], g = imageData.data[i + 1], b = imageData.data[i + 2];
+                    const max = Math.max(r, g, b);
+                    const min = Math.min(r, g, b);
+                    const saturation = max === 0 ? 0 : 255 * (max - min) / max;
+                    if (saturation > 70 && max > 100) colored++;
+                }
+                return colored / total;
+            }
+
+            openingHudEvidence() {
+                const videoWidth = this.video.videoWidth;
+                const videoHeight = this.video.videoHeight;
+                const timerRect = this.timerOcr.cropRect(videoWidth, videoHeight);
+                const timerImage = this.cropVideoRegion(this.weaponWorkCanvas, timerRect.x1, timerRect.y1, timerRect.x2 - timerRect.x1, timerRect.y2 - timerRect.y1);
+                const reading = this.timerOcr.read(timerImage);
+                const timerValid = this.timerOcr.isOpeningReading(reading);
+                const lampRois = [
+                    [0.245, 0.015, 0.485, 0.125],
+                    [0.535, 0.015, 0.775, 0.125],
+                ];
+                const lampScores = lampRois.map(roi => {
+                    const x1 = Math.round(roi[0] * videoWidth);
+                    const y1 = Math.round(roi[1] * videoHeight);
+                    const x2 = Math.round(roi[2] * videoWidth);
+                    const y2 = Math.round(roi[3] * videoHeight);
+                    return this.colorEvidence(this.cropVideoRegion(this.weaponWorkCanvas, x1, y1, x2 - x1, y2 - y1));
+                });
+                return {
+                    valid: Boolean(timerValid) && lampScores.every(score => score >= 0.1),
+                    reading,
+                    lampScores,
+                };
+            }
+
+            async updateWeaponCapture(now) {
+                const capture = this.weaponCapture;
+                if (!capture || capture.inflight) return;
+                if (capture.phase === 'scanning') {
+                    try {
+                        if (now - capture.startTime > this.weaponHudTimeoutMs) {
+                            if (this.weaponCapture === capture) this.weaponCapture = null;
+                            this.weaponStatus.textContent = '開始HUDを検出できませんでした';
+                            this.debugLog('開始HUD検出がタイムアウトしました。weaponTrigger=delay で固定delayへ切り戻せます');
+                            return;
+                        }
+                        const evidence = this.openingHudEvidence();
+                        if (this.weaponCapture !== capture) return;
+                        if (evidence.valid) {
+                            if (!capture.validSince) capture.validSince = now;
+                            if (now - capture.validSince >= 150) {
+                                if (!capture.settleAt) capture.settleAt = now + 300;
+                                if (now >= capture.settleAt) {
+                                    capture.phase = 'capturing';
+                                    capture.captureBaseTime = now;
+                                    capture.nextTime = now;
+                                    capture.samples = [];
+                                    this.weaponStatus.textContent = '開始HUDを検出。武器認識を開始します';
+                                    this.debugLog(`開始HUD検出: ${evidence.reading.text} confidence=${evidence.reading.confidence.toFixed(2)} lamp=${evidence.lampScores.map(x => x.toFixed(2)).join('/')}`);
+                                }
+                            }
+                        } else {
+                            capture.validSince = null;
+                            capture.settleAt = null;
+                        }
+                    } catch (error) {
+                        this.debugLog('開始HUD検出エラー: ' + error.message);
+                    }
+                    return;
+                }
+                if (now < capture.nextTime) return;
+                capture.inflight = true;
+                const isCurrentCapture = () => this.weaponCapture === capture && capture.generation === this.weaponCaptureGeneration;
+                try {
+                    const sampleIndex = capture.samples.length;
+                    const videoWidth = this.video.videoWidth;
+                    const videoHeight = this.video.videoHeight;
+                    const crops = [];
+                    for (const side of ['left', 'right']) {
+                        for (let slot = 0; slot < 4; slot++) {
+                            const rect = this.weaponRecognizer.cropRect(videoWidth, videoHeight, side, slot);
+                            crops.push(this.cropVideoRegion(this.weaponWorkCanvas, rect.x1, rect.y1, rect.x2 - rect.x1, rect.y2 - rect.y1));
+                        }
+                    }
+                    const qualities = crops.map(crop => this.weaponRecognizer.quality(crop));
+                    const predictions = await this.weaponRecognizer.predictBatch(crops);
+                    if (!isCurrentCapture()) {
+                        this.debugLog('古い武器推論結果を破棄しました');
+                        return;
+                    }
+                    capture.samples.push({ index: sampleIndex, qualities, predictions });
+                    this.weaponStatus.textContent = `武器認識中 ${capture.samples.length}/${this.weaponCaptureFrames}`;
+                    capture.nextTime = capture.captureBaseTime + capture.samples.length * this.weaponCaptureIntervalMs;
+                    if (capture.samples.length >= this.weaponCaptureFrames) {
+                        const results = this.weaponRecognizer.aggregate(capture.samples, 8);
+                        if (!isCurrentCapture()) {
+                            this.debugLog('古い武器集約結果を破棄しました');
+                            return;
+                        }
+                        this.weaponResults = results;
+                        this.weaponCapture = null;
+                        this.weaponStatus.textContent = '武器認識完了（次の試合開始まで保持）';
+                        this.renderWeaponResults(results);
+                        this.debugLog(`武器認識完了: ${results.map(r => r.top.weapon).join(' / ')}`);
+                    }
+                } catch (error) {
+                    if (isCurrentCapture()) {
+                        this.debugLog('武器認識エラー: ' + error.message);
+                        this.weaponCapture = null;
+                    } else {
+                        this.debugLog('古い武器推論エラーを破棄しました');
+                    }
+                } finally {
+                    capture.inflight = false;
+                }
+            }
+
+            renderWeaponResults(results) {
+                if (!results) {
+                    this.weaponResultsBody.innerHTML = '<tr><td colspan="3">未認識</td></tr>';
+                    return;
+                }
+                const labels = ['left0', 'left1', 'left2', 'left3', 'right0', 'right1', 'right2', 'right3'];
+                this.weaponResultsBody.innerHTML = results.map((result, index) =>
+                    `<tr><td>${labels[index]}</td><td>${result.top.weapon}</td><td>${(result.top.probability * 100).toFixed(1)}%</td></tr>`
+                ).join('');
             }
 
             startDetected() {
@@ -465,6 +697,7 @@
                 this.lastStartDetection = Date.now();
                 this.updateStatus('開始検出！この試合のデス数リセット', 'start-detected');
                 this.debugLog(`開始が検出されました - この試合のデス数リセット、今日の試合数: ${this.todayMatchCountValue}`);
+                this.beginWeaponCapture();
                 
                 setTimeout(() => {
                     if (this.isDetecting) {
@@ -569,7 +802,7 @@
 
         // Initialize app when page loads
         document.addEventListener('DOMContentLoaded', () => {
-            new CameraDetectionApp();
+            window.cameraApp = new CameraDetectionApp();
         });
     </script>
     
@@ -578,5 +811,9 @@
     <script src="./start_detect/hog_svm_predictor_browser.js"></script>
     <script src="./start_detect/shape_logistic_predictor_browser.js"></script>
     <script src="./death_detect/death_detection.js"></script>
+    <script src="./death_detect/hog_rbf_death_predictor_browser.js"></script>
+    <script src="./weapon_cnn/web/ort.wasm.min.js"></script>
+    <script src="./weapon_cnn/weapon_browser.js"></script>
+    <script src="./match_time_ocr/timer_ocr_browser.js"></script>
 </body>
 </html>
