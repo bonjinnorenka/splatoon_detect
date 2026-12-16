@@ -30,18 +30,31 @@ class DeathDetectionModel {
         // Create ImageData for resizing
         const resizedImageData = ctx.createImageData(targetSize, targetSize);
         
-        // Simple nearest neighbor resizing
+        // OpenCV INTER_LINEAR-style bilinear resizing.  The Python model
+        // was trained with cv2.resize(..., INTER_LINEAR); the previous nearest-
+        // neighbor implementation caused a train/serve feature mismatch.
+        const scaleX = width / targetSize;
+        const scaleY = height / targetSize;
         for (let y = 0; y < targetSize; y++) {
+            const srcY = (y + 0.5) * scaleY - 0.5;
+            const y0 = Math.max(0, Math.floor(srcY));
+            const y1 = Math.min(height - 1, y0 + 1);
+            const weightY = Math.min(1, Math.max(0, srcY - y0));
             for (let x = 0; x < targetSize; x++) {
-                const srcX = Math.floor(x * width / targetSize);
-                const srcY = Math.floor(y * height / targetSize);
-                
-                const srcIndex = (srcY * width + srcX) * 4;
+                const srcX = (x + 0.5) * scaleX - 0.5;
+                const x0 = Math.max(0, Math.floor(srcX));
+                const x1 = Math.min(width - 1, x0 + 1);
+                const weightX = Math.min(1, Math.max(0, srcX - x0));
+                const topLeft = (y0 * width + x0) * 4;
+                const topRight = (y0 * width + x1) * 4;
+                const bottomLeft = (y1 * width + x0) * 4;
+                const bottomRight = (y1 * width + x1) * 4;
                 const destIndex = (y * targetSize + x) * 4;
-                
-                resizedImageData.data[destIndex] = imageData[srcIndex];     // R
-                resizedImageData.data[destIndex + 1] = imageData[srcIndex + 1]; // G
-                resizedImageData.data[destIndex + 2] = imageData[srcIndex + 2]; // B
+                for (let channel = 0; channel < 3; channel++) {
+                    const top = imageData[topLeft + channel] * (1 - weightX) + imageData[topRight + channel] * weightX;
+                    const bottom = imageData[bottomLeft + channel] * (1 - weightX) + imageData[bottomRight + channel] * weightX;
+                    resizedImageData.data[destIndex + channel] = Math.round(top * (1 - weightY) + bottom * weightY);
+                }
                 resizedImageData.data[destIndex + 3] = 255; // A
             }
         }
