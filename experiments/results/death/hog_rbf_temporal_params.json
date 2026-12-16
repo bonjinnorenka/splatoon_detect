@@ -1,0 +1,10 @@
+{
+  "threshold": -0.309292894685846,
+  "postprocess": "raw",
+  "event_trigger": {
+    "type": "edge_triggered_state_machine",
+    "enter_consecutive": 1,
+    "exit_consecutive": 3,
+    "note": "validation did not materially distinguish exit>=2; 3 frames is a practical debounce/re-arm compromise"
+  }
+}

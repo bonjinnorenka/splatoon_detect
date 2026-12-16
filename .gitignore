@@ -89,3 +89,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Experiment cache (curated results are committed separately)
+experiments/cache/

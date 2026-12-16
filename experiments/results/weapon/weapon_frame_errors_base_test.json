@@ -1,0 +1,235 @@
+{
+  "checkpoint": "weapon_cnn/data/session_base25_20261216/best.pt",
+  "split": "test",
+  "frames": 1520,
+  "accuracy": 0.9756578947368421,
+  "top3": 0.9802631578947368,
+  "by_state": {
+    "alive": {
+      "frames": 1258,
+      "accuracy": 0.9896661367249603
+    },
+    "down": {
+      "frames": 111,
+      "accuracy": 1.0
+    },
+    "unknown": {
+      "frames": 151,
+      "accuracy": 0.8410596026490066
+    }
+  },
+  "by_opening_frame_ordinal": {
+    "0": {
+      "frames": 304,
+      "accuracy": 0.9967105263157895
+    },
+    "1": {
+      "frames": 304,
+      "accuracy": 0.9342105263157895
+    },
+    "2": {
+      "frames": 304,
+      "accuracy": 0.9572368421052632
+    },
+    "3": {
+      "frames": 304,
+      "accuracy": 0.993421052631579
+    },
+    "4": {
+      "frames": 304,
+      "accuracy": 0.9967105263157895
+    }
+  },
+  "by_side": {
+    "left": {
+      "frames": 760,
+      "accuracy": 0.9776315789473684
+    },
+    "right": {
+      "frames": 760,
+      "accuracy": 0.9736842105263158
+    }
+  },
+  "by_state_and_ordinal": {
+    "alive:0": {
+      "frames": 286,
+      "accuracy": 0.9965034965034965
+    },
+    "alive:1": {
+      "frames": 224,
+      "accuracy": 0.9821428571428571
+    },
+    "alive:2": {
+      "frames": 201,
+      "accuracy": 0.9751243781094527
+    },
+    "alive:3": {
+      "frames": 272,
+      "accuracy": 0.9926470588235294
+    },
+    "alive:4": {
+      "frames": 275,
+      "accuracy": 0.9963636363636363
+    },
+    "down:0": {
+      "frames": 14,
+      "accuracy": 1.0
+    },
+    "down:1": {
+      "frames": 27,
+      "accuracy": 1.0
+    },
+    "down:2": {
+      "frames": 30,
+      "accuracy": 1.0
+    },
+    "down:3": {
+      "frames": 19,
+      "accuracy": 1.0
+    },
+    "down:4": {
+      "frames": 21,
+      "accuracy": 1.0
+    },
+    "unknown:0": {
+      "frames": 4,
+      "accuracy": 1.0
+    },
+    "unknown:1": {
+      "frames": 53,
+      "accuracy": 0.6981132075471698
+    },
+    "unknown:2": {
+      "frames": 73,
+      "accuracy": 0.8904109589041096
+    },
+    "unknown:3": {
+      "frames": 13,
+      "accuracy": 1.0
+    },
+    "unknown:4": {
+      "frames": 8,
+      "accuracy": 1.0
+    }
+  },
+  "by_quality_bin": {
+    "0.95-1.00": {
+      "frames": 812,
+      "accuracy": 0.9987684729064039
+    },
+    "1.00": {
+      "frames": 367,
+      "accuracy": 0.989100817438692
+    },
+    "<0.95": {
+      "frames": 341,
+      "accuracy": 0.906158357771261
+    }
+  },
+  "margin_correct_mean": 0.9120491147041321,
+  "margin_error_mean": 0.07788364589214325,
+  "confidence_correct_mean": 0.9265543222427368,
+  "confidence_error_mean": 0.1639685183763504,
+  "top_confusions": [
+    {
+      "expected": "Bamboozler 14 Mk I",
+      "predicted": "Snipewriter 5H",
+      "frames": 4
+    },
+    {
+      "expected": "N-ZAP 85",
+      "predicted": "Nautilus 79",
+      "frames": 2
+    },
+    {
+      "expected": "Hydra Splatling",
+      "predicted": "Nautilus 79",
+      "frames": 2
+    },
+    {
+      "expected": "96 Gal",
+      "predicted": "52 Gal",
+      "frames": 1
+    },
+    {
+      "expected": "Dapple Dualies",
+      "predicted": "Sorella Brella",
+      "frames": 1
+    },
+    {
+      "expected": "Tri-Stringer",
+      "predicted": "Aerospray MG",
+      "frames": 1
+    },
+    {
+      "expected": "Neo Sploosh-o-matic",
+      "predicted": "Glooga Dualies",
+      "frames": 1
+    },
+    {
+      "expected": "Inkbrush",
+      "predicted": "Order Splatana Replica",
+      "frames": 1
+    },
+    {
+      "expected": "Inkbrush Nouveau",
+      "predicted": "Nautilus 79",
+      "frames": 1
+    },
+    {
+      "expected": "Splattershot Pro FRZ-N",
+      "predicted": "Nautilus 79",
+      "frames": 1
+    },
+    {
+      "expected": "Splattershot Jr.",
+      "predicted": "Nautilus 79",
+      "frames": 1
+    },
+    {
+      "expected": "Dynamo Roller",
+      "predicted": "Nautilus 79",
+      "frames": 1
+    },
+    {
+      "expected": "Splash-o-matic",
+      "predicted": "Nautilus 79",
+      "frames": 1
+    },
+    {
+      "expected": "Inkbrush",
+      "predicted": "Nautilus 79",
+      "frames": 1
+    },
+    {
+      "expected": "Dualie Squelchers",
+      "predicted": "Custom Dualie Squelchers",
+      "frames": 1
+    },
+    {
+      "expected": "Dread Wringer D",
+      "predicted": "Explosher",
+      "frames": 1
+    },
+    {
+      "expected": "Bloblobber",
+      "predicted": "Nautilus 47",
+      "frames": 1
+    },
+    {
+      "expected": "52 Gal",
+      "predicted": "52 Gal Deco",
+      "frames": 1
+    },
+    {
+      "expected": "Splattershot Pro",
+      "predicted": "Glitterz L-3 Nozzlenose",
+      "frames": 1
+    },
+    {
+      "expected": "Aerospray RG",
+      "predicted": "Gleamz Blaster",
+      "frames": 1
+    }
+  ]
+}

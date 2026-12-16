@@ -1,0 +1,76 @@
+{
+  "validation_session": "5ffc9f005c2d4ddf",
+  "test_session": "19ac1c550cd7d3f5849a3836",
+  "session_key_rule": "obs: video_id; live: capture session_id = match_id prefix before first underscore",
+  "rationale": "whole recording session held out; original cross-match split leaks different matches from the same recording/session",
+  "sessions": {
+    "19ac1c550cd7d3f5849a3836": {
+      "matches": 38,
+      "weapons": 86,
+      "source_kind": "obs"
+    },
+    "5ffc9f005c2d4ddf": {
+      "matches": 22,
+      "weapons": 91,
+      "source_kind": "live"
+    },
+    "61b130ce8a3c46d2": {
+      "matches": 2,
+      "weapons": 11,
+      "source_kind": "live"
+    },
+    "73292737653559f7de997d46": {
+      "matches": 14,
+      "weapons": 57,
+      "source_kind": "obs"
+    },
+    "bdaa17824cb04961": {
+      "matches": 25,
+      "weapons": 94,
+      "source_kind": "live"
+    },
+    "da92b28605fd4aef": {
+      "matches": 65,
+      "weapons": 153,
+      "source_kind": "live"
+    },
+    "e9ef5b0321984e59": {
+      "matches": 42,
+      "weapons": 120,
+      "source_kind": "live"
+    }
+  },
+  "split": {
+    "train": {
+      "matches": 148,
+      "crops": 5915,
+      "slots": 1183,
+      "weapons": 173,
+      "sessions": [
+        "61b130ce8a3c46d2",
+        "73292737653559f7de997d46",
+        "bdaa17824cb04961",
+        "da92b28605fd4aef",
+        "e9ef5b0321984e59"
+      ]
+    },
+    "validation": {
+      "matches": 22,
+      "crops": 875,
+      "slots": 175,
+      "weapons": 91,
+      "sessions": [
+        "5ffc9f005c2d4ddf"
+      ]
+    },
+    "test": {
+      "matches": 38,
+      "crops": 1520,
+      "slots": 304,
+      "weapons": 86,
+      "sessions": [
+        "19ac1c550cd7d3f5849a3836"
+      ]
+    }
+  }
+}
