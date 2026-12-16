@@ -257,9 +257,12 @@
                 if (this.deathDetectorType !== 'logistic') this.deathDetectorType = 'hog-rbf';
                 this.weaponDetectorType = params.get('weaponDetector') || 'cnn';
                 this.weaponRecognizer = this.weaponDetectorType === 'off' ? null : new WeaponBrowserRecognizer();
+                this.weaponTriggerType = params.get('weaponTrigger') || 'hud';
                 this.weaponCaptureDelayMs = Number(params.get('weaponDelay') || 13400);
+                this.weaponHudTimeoutMs = Number(params.get('weaponHudTimeout') || 25000);
                 this.weaponCaptureIntervalMs = 1000;
                 this.weaponCaptureFrames = 5;
+                this.timerOcr = this.weaponTriggerType === 'hud' && this.weaponRecognizer ? new TimerOCRBrowser() : null;
                 this.weaponCapture = null;
                 this.weaponCaptureBusy = false;
                 this.weaponResults = null;
@@ -322,6 +325,10 @@
                         try {
                             await this.weaponRecognizer.load();
                             this.debugLog('武器認識モデル(cnn)が読み込まれました');
+                            if (this.timerOcr) {
+                                await this.timerOcr.loadTemplates();
+                                this.debugLog('開始HUDタイマーOCRが読み込まれました');
+                            }
                         } catch (weaponError) {
                             this.weaponRecognizer = null;
                             this.weaponStatus.textContent = '武器認識モデルの読み込みに失敗しました';
@@ -517,17 +524,102 @@
                 if (!this.weaponRecognizer || !this.weaponRecognizer.isLoaded) return;
                 this.weaponResults = null;
                 this.renderWeaponResults(null);
-                this.weaponCapture = {
-                    startTime: Date.now(),
-                    nextTime: Date.now() + this.weaponCaptureDelayMs,
-                    samples: [],
+                const now = Date.now();
+                if (this.weaponTriggerType === 'hud' && this.timerOcr && this.timerOcr.isLoaded) {
+                    this.weaponCapture = {
+                        phase: 'scanning',
+                        startTime: now,
+                        validSince: null,
+                        settleAt: null,
+                        samples: [],
+                    };
+                    this.weaponStatus.textContent = '開始HUD表示を検出中';
+                    this.debugLog('開始HUD検出による武器認識を開始しました');
+                } else {
+                    this.weaponCapture = {
+                        phase: 'capturing',
+                        startTime: now,
+                        captureBaseTime: now + this.weaponCaptureDelayMs,
+                        nextTime: now + this.weaponCaptureDelayMs,
+                        samples: [],
+                    };
+                    this.weaponStatus.textContent = `武器認識待機中（約${Math.round(this.weaponCaptureDelayMs / 1000)}秒後に開始）`;
+                    this.debugLog('固定delayによる武器認識スケジュールを開始しました');
+                }
+            }
+
+            colorEvidence(imageData) {
+                let colored = 0;
+                const total = imageData.width * imageData.height;
+                for (let i = 0; i < imageData.data.length; i += 4) {
+                    const r = imageData.data[i], g = imageData.data[i + 1], b = imageData.data[i + 2];
+                    const max = Math.max(r, g, b);
+                    const min = Math.min(r, g, b);
+                    const saturation = max === 0 ? 0 : 255 * (max - min) / max;
+                    if (saturation > 70 && max > 100) colored++;
+                }
+                return colored / total;
+            }
+
+            openingHudEvidence() {
+                const videoWidth = this.video.videoWidth;
+                const videoHeight = this.video.videoHeight;
+                const timerRect = this.timerOcr.cropRect(videoWidth, videoHeight);
+                const timerImage = this.cropVideoRegion(this.weaponWorkCanvas, timerRect.x1, timerRect.y1, timerRect.x2 - timerRect.x1, timerRect.y2 - timerRect.y1);
+                const reading = this.timerOcr.read(timerImage);
+                const timerValid = this.timerOcr.isOpeningReading(reading);
+                const lampRois = [
+                    [0.245, 0.015, 0.485, 0.125],
+                    [0.535, 0.015, 0.775, 0.125],
+                ];
+                const lampScores = lampRois.map(roi => {
+                    const x1 = Math.round(roi[0] * videoWidth);
+                    const y1 = Math.round(roi[1] * videoHeight);
+                    const x2 = Math.round(roi[2] * videoWidth);
+                    const y2 = Math.round(roi[3] * videoHeight);
+                    return this.colorEvidence(this.cropVideoRegion(this.weaponWorkCanvas, x1, y1, x2 - x1, y2 - y1));
+                });
+                return {
+                    valid: Boolean(timerValid) && lampScores.every(score => score >= 0.1),
+                    reading,
+                    lampScores,
                 };
-                this.weaponStatus.textContent = `武器認識待機中（約${Math.round(this.weaponCaptureDelayMs / 1000)}秒後に開始）`;
-                this.debugLog('武器認識スケジュールを開始しました');
             }
 
             async updateWeaponCapture(now) {
-                if (!this.weaponCapture || this.weaponCaptureBusy || now < this.weaponCapture.nextTime) return;
+                if (!this.weaponCapture || this.weaponCaptureBusy) return;
+                if (this.weaponCapture.phase === 'scanning') {
+                    try {
+                        if (now - this.weaponCapture.startTime > this.weaponHudTimeoutMs) {
+                            this.weaponCapture = null;
+                            this.weaponStatus.textContent = '開始HUDを検出できませんでした';
+                            this.debugLog('開始HUD検出がタイムアウトしました。weaponTrigger=delay で固定delayへ切り戻せます');
+                            return;
+                        }
+                        const evidence = this.openingHudEvidence();
+                        if (evidence.valid) {
+                            if (!this.weaponCapture.validSince) this.weaponCapture.validSince = now;
+                            if (now - this.weaponCapture.validSince >= 150) {
+                                if (!this.weaponCapture.settleAt) this.weaponCapture.settleAt = now + 300;
+                                if (now >= this.weaponCapture.settleAt) {
+                                    this.weaponCapture.phase = 'capturing';
+                                    this.weaponCapture.captureBaseTime = now;
+                                    this.weaponCapture.nextTime = now;
+                                    this.weaponCapture.samples = [];
+                                    this.weaponStatus.textContent = '開始HUDを検出。武器認識を開始します';
+                                    this.debugLog(`開始HUD検出: ${evidence.reading.text} confidence=${evidence.reading.confidence.toFixed(2)} lamp=${evidence.lampScores.map(x => x.toFixed(2)).join('/')}`);
+                                }
+                            }
+                        } else {
+                            this.weaponCapture.validSince = null;
+                            this.weaponCapture.settleAt = null;
+                        }
+                    } catch (error) {
+                        this.debugLog('開始HUD検出エラー: ' + error.message);
+                    }
+                    return;
+                }
+                if (now < this.weaponCapture.nextTime) return;
                 this.weaponCaptureBusy = true;
                 try {
                     const sampleIndex = this.weaponCapture.samples.length;
@@ -544,7 +636,7 @@
                     const predictions = await this.weaponRecognizer.predictBatch(crops);
                     this.weaponCapture.samples.push({ index: sampleIndex, qualities, predictions });
                     this.weaponStatus.textContent = `武器認識中 ${this.weaponCapture.samples.length}/${this.weaponCaptureFrames}`;
-                    this.weaponCapture.nextTime = this.weaponCapture.startTime + this.weaponCaptureDelayMs + this.weaponCapture.samples.length * this.weaponCaptureIntervalMs;
+                    this.weaponCapture.nextTime = this.weaponCapture.captureBaseTime + this.weaponCapture.samples.length * this.weaponCaptureIntervalMs;
                     if (this.weaponCapture.samples.length >= this.weaponCaptureFrames) {
                         this.weaponResults = this.weaponRecognizer.aggregate(this.weaponCapture.samples, 8);
                         this.weaponCapture = null;
@@ -685,7 +777,7 @@
 
         // Initialize app when page loads
         document.addEventListener('DOMContentLoaded', () => {
-            new CameraDetectionApp();
+            window.cameraApp = new CameraDetectionApp();
         });
     </script>
     
@@ -697,5 +789,6 @@
     <script src="./death_detect/hog_rbf_death_predictor_browser.js"></script>
     <script src="./weapon_cnn/web/ort.wasm.min.js"></script>
     <script src="./weapon_cnn/weapon_browser.js"></script>
+    <script src="./match_time_ocr/timer_ocr_browser.js"></script>
 </body>
 </html>
