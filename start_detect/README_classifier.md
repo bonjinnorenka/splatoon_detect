@@ -55,6 +55,35 @@ The camera app can use the HOG + SVM start detector with:
 ../camera-app.html?startDetector=hog-svm
 ```
 
+## Recommended normalized shape + logistic detector
+
+The camera app now uses the normalized shape + logistic detector by default:
+
+```text
+../camera-app.html
+```
+
+Explicit detector selection is still available:
+
+```text
+../camera-app.html?startDetector=shape-logistic
+../camera-app.html?startDetector=logistic
+../camera-app.html?startDetector=hog-svm
+```
+
+Retrain and export the recommended model with:
+
+```bash
+python ../experiments/start/train_shape_start_model.py \
+  --feature-type normalized \
+  --joint-capture --include-shift4 \
+  --threshold 0.35 \
+  --model-json shape_logistic_model.json \
+  --model-pkl shape_logistic_model.pkl
+```
+
+The recommended detector uses 46 normalized shape features from a 32x32 grayscale ROI. It is designed to be robust to capture brightness, scale, compression, blur/noise, and small ROI misalignment. See `../experiments/START_DETECT_REPORT.md` for the baseline comparison, failure experiments, validation limits, and reproduction commands.
+
 ## Implementation Details
 
 The JavaScript port implements:
